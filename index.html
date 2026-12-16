@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Bateria do Zero</title>
-<meta name="claude:search" content="Curso interativo de bateria para iniciantes, em português. A pessoa toca uma bateria desenhada na tela com o teclado, o mouse ou o dedo, ouve os ritmos e treina junto, com placar de acertos. Tem aulas das peças, do primeiro ritmo, de aquecimento, paradiddle e figuras rítmicas. Visual claro com tambores azuis e pratos dourados. Também: aprender bateria, drum lessons, virtual drum kit.">
+<meta name="claude:search" content="Curso interativo de bateria para iniciantes, em português. A pessoa toca uma bateria desenhada na tela com o teclado, o mouse ou o dedo, ouve os ritmos e treina junto, com placar de acertos. Tem aulas das peças, do primeiro ritmo, de aquecimento, paradiddle, figuras rítmicas e ritmos simplificados de músicas famosas. Visual claro com tambores azuis e pratos dourados. Também: aprender bateria, drum lessons, virtual drum kit.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -139,6 +139,24 @@ button, select, input { font: inherit; color: inherit; }
 .fig-card > span:not(.check) { flex: 1; }
 .fig-card strong { color: var(--ink); font-size: 1rem; }
 .fig-card em { display: block; font-style: normal; font-weight: 700; color: var(--shell); margin-top: 4px; }
+
+.eletronica { display: flex; gap: 14px; margin-top: 16px; padding: 14px 16px; border-radius: 14px; border: 2px solid var(--brass); background: var(--surface); }
+.eletronica > span { font-size: 1.8rem; line-height: 1.2; }
+.eletronica p { margin: 4px 0 10px; font-size: 0.95rem; max-width: 65ch; }
+.eletronica [data-midi-txt] { font-size: 0.9rem; color: var(--muted); }
+.partes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.partes button { border: 2px solid var(--line); background: var(--surface); border-radius: 999px; padding: 9px 16px; font-weight: 700; cursor: pointer; }
+.partes button[aria-pressed="true"] { background: var(--shell); border-color: var(--shell); color: #fff; }
+.parte-ajuda { margin: 10px 0 14px; font-weight: 700; }
+
+.mapa { margin: 0 0 16px; }
+.mapa ol { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; }
+.mapa li { flex: 1 1 auto; padding: 8px 10px; border-radius: 8px; background: var(--surface-2); font-size: 0.82rem; font-weight: 700; text-align: center; white-space: nowrap; }
+.mapa li.foi { opacity: 0.5; }
+.mapa li.agora { background: var(--shell); color: #fff; }
+.mapa-agora { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 14px 0 10px; min-height: 2rem; }
+.mapa-agora strong { font: 800 1.5rem/1.1 var(--font-display); }
+.mapa-agora b { color: var(--hit); }
 
 /* Transporte */
 .transport { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; }
@@ -569,7 +587,74 @@ const LESSONS = [
     texto: ['Agora leia as figuras em cima dos quadradinhos: semínima, duas colcheias, semínima e pausa.', 'Fica "tá, tá-tá, tá, (silêncio)". Toque tudo na caixa ({k:sn}).'],
     dica: 'Cante o ritmo antes de tocar. Se você canta, você toca.',
   },
+  {
+    id: 'highway', nivel: 'Músicas', titulo: 'Highway to Hell', resumo: 'AC/DC', bpm: 70, bpmMusica: 116, steps: 8, musica: 'AC/DC Highway to Hell',
+    texto: ['Um rock do AC/DC ótimo para começar: é quase o "ritmo do rock" que você já aprendeu, bem firme do começo ao fim.'],
+    partes: [
+      { nome: 'Ritmo', ajuda: 'Chimbal em tudo, bumbo no 1 e no 3, caixa no 2 e no 4.', tracks: { hh: 'xxxxxxxx', sn: '..x...x.', bd: 'x...x...' } },
+      { nome: 'Com prato', ajuda: 'Para entrar no refrão, troque o primeiro chimbal pelo prato de ataque.', tracks: { cr: 'x.......', hh: '.xxxxxxx', sn: '..x...x.', bd: 'x...x...' } },
+    ],
+    dica: 'O segredo aqui é não enfeitar. Simples e firme soa melhor.',
+  },
+  {
+    id: 'billie-jean', nivel: 'Músicas', titulo: 'Billie Jean', resumo: 'Michael Jackson', bpm: 70, bpmMusica: 117, steps: 8, musica: 'Michael Jackson Billie Jean',
+    texto: ['Uma das baterias mais famosas do mundo, e é o mesmo "ritmo do rock" que você já sabe! A música começa só com a bateria, então quem dá a largada é você.'],
+    partes: [
+      { nome: 'Bumbo e caixa', ajuda: 'Primeiro só o "tum, tá, tum, tá", bem certinho.', tracks: { sn: '..x...x.', bd: 'x...x...' } },
+      { nome: 'Ritmo', ajuda: 'Agora com o chimbal em tudo. É assim quase a música toda!', tracks: { hh: 'xxxxxxxx', sn: '..x...x.', bd: 'x...x...' } },
+    ],
+    dica: 'O segredo é ser um relógio: todas as batidas iguais, sem correr e sem enfeitar.',
+  },
+  {
+    id: 'losing', nivel: 'Músicas', titulo: 'Losing My Religion', resumo: 'R.E.M.', bpm: 70, bpmMusica: 125, steps: 8, musica: 'R.E.M. Losing My Religion',
+    texto: ['Esta do R.E.M. é mais rápida, mas o ritmo quase não muda. O desafio é aguentar até o fim sem acelerar.'],
+    partes: [
+      { nome: 'Ritmo', ajuda: 'Comece com o bumbo só no 1 e no 3.', tracks: { hh: 'xxxxxxxx', sn: '..x...x.', bd: 'x...x...' } },
+      { nome: 'Bumbo a mais', ajuda: 'Ponha mais um bumbo logo antes do 3: "1, e-3".', tracks: { hh: 'xxxxxxxx', sn: '..x...x.', bd: 'x..xx...' } },
+    ],
+    dica: 'Deixe a mão do chimbal bem solta, senão ela cansa antes de a música acabar.',
+  },
+  {
+    id: 'hey-jude', nivel: 'Músicas', titulo: 'Hey Jude', resumo: 'The Beatles', bpm: 60, bpmMusica: 74, steps: 8, musica: 'The Beatles Hey Jude',
+    texto: ['Uma música lenta dos Beatles. A bateria não toca no começo: escute, conte e espere a hora de entrar.'],
+    partes: [
+      { nome: 'Ritmo calmo', ajuda: 'Chimbal só nos números.', tracks: { hh: 'x.x.x.x.', sn: '..x...x.', bd: 'x...x...' } },
+      { nome: 'Ritmo cheio', ajuda: 'Agora o chimbal toca em tudo, com um bumbo a mais antes do 3.', tracks: { hh: 'xxxxxxxx', sn: '..x...x.', bd: 'x..xx...' } },
+      { nome: 'Virada', ajuda: 'Metade ritmo, metade virada: caixa, tom 1, tom 2 e surdo.', tracks: { hh: 'xxxx....', t1: '.....x..', t2: '......x.', sn: '..x.x...', ft: '.......x', bd: 'x.......' } },
+    ],
+    dica: 'Música lenta é mais difícil de segurar do que parece. Continue contando entre as batidas.',
+  },
+  {
+    id: 'let-it-be', nivel: 'Músicas', titulo: 'Let It Be', resumo: 'The Beatles', bpm: 60, bpmMusica: 70, steps: 8, musica: 'The Beatles Let It Be',
+    texto: ['Outra lenta dos Beatles. A música começa só com piano e voz, e a bateria vai entrando aos poucos.'],
+    partes: [
+      { nome: 'Só chimbal', ajuda: 'Entre de leve, só marcando os números.', tracks: { hh: 'x.x.x.x.' } },
+      { nome: 'Ritmo', ajuda: 'Agora entram o bumbo e a caixa.', tracks: { hh: 'xxxxxxxx', sn: '..x...x.', bd: 'x...x...' } },
+      { nome: 'Com prato', ajuda: 'Prato de ataque no 1 para abrir o refrão.', tracks: { cr: 'x.......', hh: '.xxxxxxx', sn: '..x...x.', bd: 'x...x...' } },
+    ],
+    dica: 'Comece fraco e vá crescendo junto com a música.',
+  },
 ];
+// Ritmos usados na música inteira, sempre simples
+const LEVADA = {
+  silencio: {},
+  chimbal: { hh: 'x.x.x.x.' },
+  calmo: { hh: 'x.x.x.x.', sn: '..x...x.', bd: 'x...x...' },
+  rock: { hh: 'xxxxxxxx', sn: '..x...x.', bd: 'x...x...' },
+  virada: { hh: 'xxxx....', sn: '..x.xx..', ft: '......xx', bd: 'x.......' },
+  fim: { cr: 'x.......', bd: 'x.......' },
+};
+// Mapa de cada música: [parte, compassos, levada, 'v' = virada no último compasso].
+// Contagem aproximada: a soma foi conferida com a duração da música, não compasso por compasso.
+const MAPA = {
+  highway: [['Guitarra sozinha', 4, 'silencio'], ['Entrada', 4, 'rock'], ['Verso 1', 17, 'rock', 'v'], ['Refrão', 9, 'rock', 'v'], ['Verso 2', 17, 'rock', 'v'], ['Refrão', 12, 'rock', 'v'], ['Solo de guitarra', 16, 'rock', 'v'], ['Refrão final', 18, 'rock', 'v'], ['Fim', 1, 'fim']],
+  'billie-jean': [['Só a bateria', 2, 'rock'], ['Entra o baixo', 12, 'rock'], ['Verso 1', 16, 'rock'], ['Preparação', 8, 'rock'], ['Refrão', 12, 'rock'], ['Verso 2', 16, 'rock'], ['Preparação', 8, 'rock'], ['Refrão', 20, 'rock'], ['Solo de guitarra', 8, 'rock'], ['Final, até sumir', 41, 'rock']],
+  losing: [['Introdução', 10, 'rock'], ['Verso 1', 16, 'rock'], ['Refrão', 14, 'rock', 'v'], ['Instrumental', 4, 'rock'], ['Verso 2', 16, 'rock'], ['Refrão', 14, 'rock', 'v'], ['Ponte', 10, 'calmo', 'v'], ['Verso 3', 16, 'rock'], ['Refrão', 16, 'rock', 'v'], ['Final', 21, 'rock'], ['Fim', 1, 'fim']],
+  'hey-jude': [['Verso 1 (piano e voz)', 8, 'silencio'], ['Verso 2', 7, 'silencio'], ['Entrada', 1, 'virada'], ['Ponte', 11, 'calmo', 'v'], ['Verso 3', 8, 'calmo'], ['Ponte', 11, 'calmo', 'v'], ['Verso 4', 9, 'calmo', 'v'], ['Final, com o coro', 75, 'rock'], ['Fim', 1, 'fim']],
+  'let-it-be': [['Introdução (piano)', 4, 'silencio'], ['Verso 1', 8, 'silencio'], ['Refrão', 4, 'silencio'], ['Verso 2', 8, 'chimbal', 'v'], ['Refrão', 8, 'calmo'], ['Instrumental', 4, 'calmo', 'v'], ['Solo', 8, 'rock', 'v'], ['Refrão', 4, 'rock'], ['Verso 3', 8, 'calmo', 'v'], ['Refrão final', 12, 'rock', 'v'], ['Fim', 1, 'fim']],
+};
+for (const l of LESSONS) if (MAPA[l.id]) l.partes.push({ nome: 'Música inteira', ajuda: 'Do começo ao fim, com a bateria bem simples.', mapa: MAPA[l.id], tracks: LEVADA[MAPA[l.id][0][2]] });
+for (const l of LESSONS) if (l.partes) { l.parte = 0; l.tracks = l.partes[0].tracks; l.prontas = new Set(); }
 // Nas aulas de figuras, o desenho manda: cada figura vira uma batida na caixa (a pausa, não)
 for (const l of LESSONS) if (l.figuras && !l.maos) l.tracks = { sn: l.figuras.replace(/[MSCX]/g, 'x').replace(/P/g, '.') };
 
@@ -845,8 +930,12 @@ const $lessons = document.getElementById('lessons');
 
 const stepsPerBeat = () => (lesson.steps === 16 ? 4 : 2);
 const stepDur = () => 60 / bpm / stepsPerBeat();
-const has = (inst, s) => lesson.tracks?.[inst]?.[s] === 'x';
-const instsOf = (l) => ROW_ORDER.filter((i) => l.tracks && l.tracks[i] && (l.tipo === 'estudio' || l.tracks[i].includes('x')));
+const has = (inst, s, tracks = lesson.tracks) => tracks?.[inst]?.[s] === 'x';
+// Música inteira: em que parte e em que compasso estamos
+const mapa = () => lesson.partes?.[lesson.parte]?.mapa;
+let parteM = 0, compasso = 0;
+const levadaDe = ([, n, lev, v], c) => (v && c === n - 1 ? LEVADA.virada : LEVADA[lev]);
+const instsOf = (l) => ROW_ORDER.filter((i) => (l.partes?.[l.parte]?.mapa ? l.partes[l.parte].mapa.some((m) => LEVADA[m[2]][i] || (m[3] && LEVADA.virada[i])) : l.tracks && l.tracks[i] && (l.tipo === 'estudio' || l.tracks[i].includes('x'))));
 
 function countLabels(steps) {
   const sub = steps === 16 ? ['', 'e', '&', 'a'] : ['', 'e'];
@@ -886,9 +975,10 @@ function renderLessons() {
 }
 
 // ---------- Aula ----------
-function renderLesson() {
+function mudarParte(i) { const b = bpm; lesson.parte = i; lesson.tracks = lesson.partes[i].tracks; renderLesson(b); }
+function renderLesson(manterBpm) {
   stop();
-  bpm = lesson.bpm || 70;
+  bpm = manterBpm || lesson.bpm || 70;
   const idx = LESSONS.indexOf(lesson);
   const next = LESSONS[idx + 1];
   // Exercícios de mão: uma mão no surdo e a outra na caixa (destro: direita no surdo; canhoto: espelhado)
@@ -919,7 +1009,21 @@ function renderLesson() {
     const insts = instsOf(lesson);
     const opts = [`<option value="tudo">Tudo (todas as peças)</option>`]
       .concat(insts.map((i) => `<option value="${i}">${INST[i].nome}</option>`)).join('');
-    body = `
+    const musica = !lesson.musica ? '' : `
+      <div class="eletronica"><span aria-hidden="true">🥁</span><div><strong>Recomendado: bateria eletrônica</strong>
+        <p>Dá para treinar no teclado do computador, mas com as músicas fica muito melhor numa bateria eletrônica: você usa as mãos e os pés de verdade, e ela sente a força da batida. Ligue o cabo USB dela no computador e aperte o botão.</p>
+        <button class="ghost" type="button" data-midi></button> <span data-midi-txt aria-live="polite"></span></div></div>
+      <p class="read-hint">Esta é uma versão simplificada do ritmo, para começar. A música de verdade vai a mais ou menos ${lesson.bpmMusica} batidas por minuto.
+        <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(lesson.musica)}" target="_blank" rel="noopener">Ouvir no YouTube</a></p>
+      <div class="partes" role="group" aria-label="Partes da música">${lesson.partes.map((p, i) => `<button type="button" data-parte="${i}" aria-pressed="${i === lesson.parte}">${i + 1}. ${p.nome}${lesson.prontas.has(i) ? ' ✓' : ''}</button>`).join('')}</div>
+      <p class="parte-ajuda">${lesson.partes[lesson.parte].ajuda}</p>${!mapa() ? '' : `
+      <div class="mapa" id="mapa">
+        <ol>${mapa().map((m, i) => `<li data-m="${i}" style="flex-grow:${m[1]}" title="${m[0]}: ${m[1]} compassos">${m[0]}</li>`).join('')}</ol>
+        <div class="mapa-agora"><strong data-agora>${mapa()[0][0]}</strong><span data-comp>${mapa()[0][1]} compassos</span><b data-aviso></b></div>
+        <button class="ghost" type="button" id="pular">Próxima parte agora (Enter)</button>
+        <p class="read-hint">O tamanho das partes é aproximado. Para tocar junto com a gravação, aperte <strong>Velocidade da música</strong> e, se a parte mudar antes ou depois, aperte <strong>Enter</strong> bem no 1 da parte nova.</p>
+      </div>`}`;
+    body = `${musica}
       <ol class="howto">
         <li><b>1</b><span>Aperte <strong>Ouvir</strong> e escute o ritmo. Conte junto em voz alta.</span></li>
         <li><b>2</b><span>Aperte <strong>Tocar junto</strong>. Depois do "4, 3, 2, 1", aperte as teclas na hora certa.</span></li>
@@ -933,7 +1037,7 @@ function renderLesson() {
         <button class="play" id="train" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/></svg><span>Tocar junto</span></button>
       </div>
       <div class="transport" style="margin-top:14px">
-        <div class="field"><label for="bpm">Velocidade</label><input type="range" id="bpm" min="40" max="120" step="1" value="${bpm}"><span class="speed" id="bpm-val">${speedName(bpm)} (${bpm} batidas por minuto)</span></div>
+        <div class="field"><label for="bpm">Velocidade</label><input type="range" id="bpm" min="40" max="${lesson.musica ? 140 : 120}" step="1" value="${bpm}"><span class="speed" id="bpm-val">${speedName(bpm)} (${bpm} batidas por minuto)</span>${lesson.musica ? '<button class="ghost" type="button" id="bpm-real">Velocidade da música</button>' : ''}</div>
         <label class="toggle"><input type="checkbox" id="metro"${metronome ? ' checked' : ''}> Tique-taque marcando o tempo</label>
         <div class="field"><label for="voices">Tocar só</label><select id="voices">${opts}</select></div>
       </div>
@@ -968,6 +1072,11 @@ function renderLesson() {
     document.getElementById('train').addEventListener('click', () => toggle(true));
     const range = document.getElementById('bpm');
     range.addEventListener('input', () => { bpm = +range.value; document.getElementById('bpm-val').textContent = `${speedName(bpm)} (${bpm} batidas por minuto)`; if (lesson.tipo === 'estudio') saveStudio(); });
+    document.getElementById('bpm-real')?.addEventListener('click', (e) => { range.value = lesson.bpmMusica; range.dispatchEvent(new Event('input')); e.currentTarget.blur(); });
+    document.querySelectorAll('[data-parte]').forEach((b) => b.addEventListener('click', () => mudarParte(+b.dataset.parte)));
+    document.getElementById('pular')?.addEventListener('click', (e) => { pularParte(); e.currentTarget.blur(); });
+    document.querySelector('[data-midi]')?.addEventListener('click', ligarBateria);
+    midiTela();
     document.getElementById('metro').addEventListener('change', (e) => { metronome = e.target.checked; });
     document.getElementById('voices').addEventListener('change', (e) => {
       voices = e.target.value === 'tudo' ? new Set(instsOf(lesson)) : new Set([e.target.value]);
@@ -989,7 +1098,7 @@ function renderGrid() {
   if (!grid) return;
   const steps = lesson.steps;
   const studioMode = lesson.tipo === 'estudio';
-  const insts = studioMode ? ROW_ORDER : instsOf(lesson);
+  const insts = studioMode ? ROW_ORDER : mapa() ? ROW_ORDER.filter((i) => lesson.tracks[i]) : instsOf(lesson);
   if (studioMode) for (const i of ROW_ORDER) if (!lesson.tracks[i]) lesson.tracks[i] = '.'.repeat(steps);
   const per = stepsPerBeat();
   // Um respiro entre os tempos: a primeira coluna de cada tempo é um pouco mais larga
@@ -1045,7 +1154,8 @@ function start(train) {
   audio();
   training = train;
   playing = true;
-  step = 0;
+  step = 0; parteM = 0; compasso = 0;
+  if (mapa()) { lesson.tracks = levadaDe(mapa()[0], 0); renderGrid(); mapaTela(0, 0); }
   countIn = train ? 4 : 0;
   nextTime = ctx.currentTime + 0.1;
   visual = []; expected = [];
@@ -1081,10 +1191,12 @@ function scheduler() {
       countIn--;
       continue;
     }
-    const s = step;
+    const s = step, m = mapa();
+    if (m && s === 0 && parteM >= m.length) { visual.push({ t: nextTime + 0.2, acabou: true }); nextTime = Infinity; break; }
+    const tracks = m ? levadaDe(m[parteM], compasso) : lesson.tracks;
     const notes = [];
-    for (const i of Object.keys(lesson.tracks || {})) {
-      if (!has(i, s)) continue;
+    for (const i of Object.keys(tracks || {})) {
+      if (!has(i, s, tracks)) continue;
       if (training && voices.has(i)) {
         expected.push({ inst: i, t: nextTime, judged: false });
         if (guide) play(i, nextTime, 0.25);
@@ -1093,9 +1205,10 @@ function scheduler() {
         notes.push(i);
       }
     }
-    if (metronome && s % stepsPerBeat() === 0) click(nextTime, s === 0, 0.55);
-    visual.push({ t: nextTime, step: s, notes });
+    if ((metronome || tracks === LEVADA.silencio) && s % stepsPerBeat() === 0) click(nextTime, s === 0, 0.55);
+    visual.push({ t: nextTime, step: s, notes, tracks, parteM, compasso });
     step = (s + 1) % lesson.steps;
+    if (m && step === 0 && ++compasso >= m[parteM][1]) { compasso = 0; parteM++; }
     nextTime += stepDur();
   }
 }
@@ -1104,6 +1217,11 @@ function draw() {
   const now = ctx.currentTime;
   while (visual.length && visual[0].t <= now) {
     const v = visual.shift();
+    if (v.acabou) { fimDaMusica(); return; }
+    if (mapa() && v.step === 0) {
+      if (lesson.tracks !== v.tracks) { lesson.tracks = v.tracks; renderGrid(); }
+      mapaTela(v.parteM, v.compasso);
+    }
     if (v.count) { setJudge(String(v.count), 'countin'); continue; }
     if (v.step === 0 && training && document.getElementById('judge').classList.contains('countin')) setJudge('Agora!', 'countin');
     document.querySelectorAll('.now').forEach((e) => e.classList.remove('now'));
@@ -1118,6 +1236,41 @@ function draw() {
     if (expected.length > 64) expected = expected.filter((e) => !e.judged || e.t > now - 1);
   }
   requestAnimationFrame(draw);
+}
+
+/** Mostra a parte atual, o compasso e o que vem depois. */
+function mapaTela(p, c) {
+  const box = document.getElementById('mapa');
+  const m = mapa();
+  if (!box || !m) return;
+  const [nome, n, lev, v] = m[p];
+  const depois = m[p + 1]?.[0];
+  box.querySelector('[data-agora]').textContent = nome;
+  box.querySelector('[data-comp]').textContent = `compasso ${c + 1} de ${n}`;
+  box.querySelector('[data-aviso]').textContent = v && c === n - 2 ? 'Prepare: virada no próximo!' : v && c === n - 1 ? 'Virada!' : lev === 'silencio' ? `Não toque ainda, só conte.${depois ? ` Depois: ${depois}` : ''}` : depois ? `Depois: ${depois}` : n === 1 ? 'Última batida!' : 'Última parte!';
+  box.querySelectorAll('[data-m]').forEach((e, i) => { e.classList.toggle('agora', i === p); e.classList.toggle('foi', i < p); });
+}
+/** Enter: a próxima parte começa agora, no tempo 1. Serve para acertar junto com a gravação. */
+function pularParte() {
+  const m = mapa();
+  if (!playing || !m || countIn > 0) return;
+  const atual = m.findIndex((x, i) => document.querySelector(`[data-m="${i}"].agora`));
+  if (atual + 1 >= m.length) return;
+  parteM = atual + 1; compasso = 0; step = 0;
+  nextTime = ctx.currentTime + 0.03;
+  visual = []; expected = expected.filter((e) => e.judged || e.t < ctx.currentTime);
+  scheduler();
+}
+function fimDaMusica() {
+  const treinou = training, judged = stats.hits + stats.miss;
+  const acc = judged ? stats.hits / (judged + stats.extra * 0.5) : 0;
+  stop();
+  if (!treinou) { setJudge('Fim da música!', 'perfect'); return; }
+  setJudge(`Fim! Você acertou ${Math.round(acc * 100)}%`, acc >= 0.7 ? 'perfect' : 'good');
+  if (acc < 0.7 || judged < 100 || voices.size !== instsOf(lesson).length || lesson.prontas.has(lesson.parte)) return;
+  lesson.prontas.add(lesson.parte);
+  document.querySelector(`[data-parte="${lesson.parte}"]`)?.append(' ✓');
+  if (lesson.prontas.size === lesson.partes.length) complete(false); else toast('Você tocou a música inteira!');
 }
 
 function showNow(s) {
@@ -1157,12 +1310,19 @@ function updateStats() {
   document.getElementById('s-miss').textContent = stats.miss;
 }
 function checkPass() {
-  if (lesson.tipo === 'estudio' || done.has(lesson.id)) return;
+  if (lesson.tipo === 'estudio' || done.has(lesson.id) || mapa()) return;
   let perLoop = 0;
   for (const i of voices) perLoop += (lesson.tracks[i].match(/x/g) || []).length;
   const judged = stats.hits + stats.miss;
   const acc = stats.hits / (judged + stats.extra * 0.5);
-  if (judged >= Math.max(8, perLoop * 2) && acc >= 0.8 && voices.size === instsOf(lesson).length) complete(false);
+  if (judged >= Math.max(8, perLoop * 2) && acc >= 0.8 && voices.size === instsOf(lesson).length) {
+    if (!lesson.partes) { complete(false); return; }
+    if (lesson.prontas.has(lesson.parte)) return;
+    lesson.prontas.add(lesson.parte);
+    document.querySelector(`[data-parte="${lesson.parte}"]`)?.append(' ✓');
+    if (lesson.prontas.size === lesson.partes.length) complete(false);
+    else toast('Parte pronta! Tente a próxima');
+  }
 }
 function setJudge(text, cls) {
   const j = document.getElementById('judge');
@@ -1198,6 +1358,43 @@ function soar(inst, forca, ganho) {
   pads[inst].dataset.forca = forca;
   flash(inst, false);
   showForca(forca);
+}
+
+// ---------- Bateria eletrônica (MIDI) ----------
+// Números de nota do padrão General MIDI, usados pela maioria das baterias eletrônicas
+const MIDI = {
+  35: 'bd', 36: 'bd', 37: 'sn', 38: 'sn', 39: 'sn', 40: 'sn', 22: 'hh', 42: 'hh', 44: 'hh', 26: 'ho', 46: 'ho',
+  48: 't1', 50: 't1', 45: 't2', 47: 't2', 41: 'ft', 43: 'ft', 58: 'ft', 49: 'cr', 52: 'cr', 55: 'cr', 57: 'cr', 51: 'rd', 53: 'rd', 59: 'rd',
+};
+let midi = null, midiMsg = '';
+function midiMensagem(e) {
+  const [tipo, nota, vel] = e.data;
+  if ((tipo & 0xf0) !== 0x90 || !vel) return; // só "nota ligada"
+  const inst = MIDI[nota];
+  if (!inst) { midiMsg = `Peça desconhecida (nota ${nota})`; midiTela(); return; }
+  const x = vel / 127;
+  hit(inst, x < 0.35 ? 'fraco' : x < 0.75 ? 'normal' : 'forte', 0.22 * Math.pow(1.35 / 0.22, x));
+}
+function midiProcurar() {
+  const nomes = [];
+  for (const i of midi.inputs.values()) if (!/midi through/i.test(i.name || '')) { i.onmidimessage = midiMensagem; nomes.push(i.name || 'bateria'); }
+  midiMsg = nomes.length ? `Ligada: ${nomes.join(', ')}. Pode tocar!` : 'Nenhuma bateria achada. Confira o cabo USB e se ela está ligada: eu aviso aqui quando aparecer.';
+  midiTela();
+}
+function midiTela() {
+  const b = document.querySelector('[data-midi]'), t = document.querySelector('[data-midi-txt]');
+  if (!b) return;
+  b.textContent = midi ? 'Procurar de novo' : 'Ligar bateria eletrônica';
+  b.hidden = window.top !== window || !navigator.requestMIDIAccess;
+  t.textContent = b.hidden ? 'Neste navegador ou página não dá para ligar a bateria. Use o Chrome em cacaivilela.github.io/bateria-do-zero.' : midiMsg;
+}
+async function ligarBateria() {
+  audio();
+  try {
+    midi ??= await navigator.requestMIDIAccess();
+    midi.onstatechange = midiProcurar;
+    midiProcurar();
+  } catch { midiMsg = 'O navegador não liberou. Clique no ícone ao lado do endereço, permita "Dispositivos MIDI" e tente de novo.'; midiTela(); }
 }
 
 // ---------- Força pelo microfone ----------
@@ -1291,7 +1488,7 @@ $micBtn.addEventListener('click', () => (mic.on ? micDesligar() : micLigar()));
 $micRe.addEventListener('click', micTreinar);
 micTela();
 
-function hit(inst, forca = 'normal') {
+function hit(inst, forca = 'normal', ganho) {
   audio();
   if (forca === 'ouvir') {
     // Espera um instante para escutar o "toc" do dedo; o acerto de tempo já é contado agora
@@ -1299,7 +1496,7 @@ function hit(inst, forca = 'normal') {
       const x = posicaoDaForca(pico);
       soar(inst, x < 1 / 3 ? 'fraco' : x < 2 / 3 ? 'normal' : 'forte', 0.22 * Math.pow(1.35 / 0.22, x));
     });
-  } else soar(inst, forca);
+  } else soar(inst, forca, ganho);
   if (lesson.tipo === 'kit' && !tapped.has(inst)) {
     tapped.add(inst);
     document.querySelector(`[data-piece="${inst}"]`)?.classList.add('done');
@@ -1339,6 +1536,7 @@ document.addEventListener('keydown', (e) => {
   const tag = e.target.tagName;
   if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
   const k = e.key.toLowerCase();
+  if (k === 'enter' && playing && mapa()) { e.preventDefault(); pularParte(); return; }
   if (mic.treino && (k.length === 1)) { e.preventDefault(); treinoTecla(); return; }
   // Espaço só toca o bumbo quando não tem um botão em foco (lá ele aperta o botão)
   if (k === ' ' && tag === 'BUTTON') return;
