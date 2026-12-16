@@ -1,0 +1,1375 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Bateria do Zero</title>
+<meta name="claude:search" content="Curso interativo de bateria para iniciantes, em português. A pessoa toca uma bateria desenhada na tela com o teclado, o mouse ou o dedo, ouve os ritmos e treina junto, com placar de acertos. Tem aulas das peças, do primeiro ritmo, de aquecimento, paradiddle e figuras rítmicas. Visual claro com tambores azuis e pratos dourados. Também: aprender bateria, drum lessons, virtual drum kit.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: sala de ensaio — trilha de aulas à esquerda, a aula e a bateria tocável à direita.
+   Cores de um kit "blue sparkle": casco azul, pele clara, pratos de bronze, luz vermelha de gravação. */
+:root {
+  --bg: #E7EBF2;
+  --surface: #FFFFFF;
+  --surface-2: #F3F5F9;
+  --ink: #141A2A;
+  --muted: #586379;
+  --line: #D2D8E3;
+  --shell: #2B4C9B;
+  --shell-2: #1B336F;
+  --head: #F5F3EE;
+  --head-line: #CFCBC0;
+  --brass: #CC9C2F;
+  --brass-2: #8D6815;
+  --metal: #8E97A8;
+  --hit: #E5483D;
+  --ok: #1E8F5A;
+  --warn: #C27A00;
+  --font-display: 'Bricolage Grotesque', 'Arial Black', system-ui, sans-serif;
+  --font-body: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D1220; --surface: #161D2F; --surface-2: #1C2438; --ink: #E9EDF6; --muted: #9AA5BC; --line: #2A3450;
+    --shell: #4069CF; --shell-2: #24428E; --head: #DCD8CE; --head-line: #A9A496;
+    --brass: #D9AD43; --brass-2: #9A7621; --metal: #6F7A90; --hit: #FF5B4F; --ok: #3CC285; --warn: #F0A531;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D1220; --surface: #161D2F; --surface-2: #1C2438; --ink: #E9EDF6; --muted: #9AA5BC; --line: #2A3450;
+  --shell: #4069CF; --shell-2: #24428E; --head: #DCD8CE; --head-line: #A9A496;
+  --brass: #D9AD43; --brass-2: #9A7621; --metal: #6F7A90; --hit: #FF5B4F; --ok: #3CC285; --warn: #F0A531;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 48px;
+}
+button, select, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; border-radius: 6px; }
+
+.wrap { max-width: 1180px; margin: 0 auto; }
+
+/* Topo */
+.top {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  padding-block: 22px 18px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, var(--head) 0 54%, var(--shell) 55% 100%);
+  border: 3px solid var(--shell-2);
+  position: relative; flex: none;
+}
+.brand-mark::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px;
+  border-radius: 50%; background: var(--hit);
+}
+.brand h1 { font: 800 1.7rem/1 var(--font-display); letter-spacing: -0.02em; margin: 0; }
+.brand p { margin: 2px 0 0; color: var(--muted); font-size: 0.92rem; }
+.progress { display: flex; align-items: center; gap: 10px; font-size: 0.92rem; color: var(--muted); }
+.progress-bar { width: 140px; height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.progress-bar span { display: block; height: 100%; background: var(--ok); border-radius: 99px; transition: width .4s; }
+.progress b { color: var(--ink); font-family: var(--font-mono); }
+
+/* Destro ou canhoto */
+.side-pick { display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface); box-shadow: 0 1px 0 var(--line); margin-left: auto; }
+.side-pick span { font-size: 0.85rem; color: var(--muted); padding: 0 6px 0 8px; }
+.side-pick button { border: 0; background: transparent; padding: 7px 14px; border-radius: 999px; cursor: pointer; font-weight: 700; font-size: 0.9rem; }
+.side-pick button[aria-pressed="true"] { background: var(--shell); color: #fff; }
+
+/* Grade principal */
+.main { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 880px) { .main { grid-template-columns: minmax(0, 1fr); } }
+
+/* Trilha de aulas */
+.trail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
+@media (max-width: 880px) { .trail { position: static; } }
+.trail h2 { font: 700 0.78rem/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.lessons { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+@media (max-width: 880px) {
+  .lessons { flex-direction: row; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity; }
+  .lessons li { flex: none; scroll-snap-align: start; }
+}
+.lesson-link {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 9px 10px; border: 0; border-radius: 10px; background: transparent; cursor: pointer; text-align: left;
+}
+.lesson-link:hover { background: var(--surface-2); }
+.lesson-link[aria-current="page"] { background: var(--surface); box-shadow: 0 1px 0 var(--line), 0 4px 14px rgba(20, 26, 42, 0.07); }
+.lesson-num {
+  width: 28px; height: 28px; flex: none; border-radius: 50%; display: grid; place-items: center;
+  font: 700 0.8rem/1 var(--font-mono); border: 2px solid var(--line); color: var(--muted); background: var(--surface);
+}
+.lesson-link[aria-current="page"] .lesson-num { border-color: var(--shell); color: var(--shell); }
+.lesson-link.done .lesson-num { background: var(--ok); border-color: var(--ok); color: #fff; }
+.lesson-name { display: flex; flex-direction: column; min-width: 0; }
+.lesson-name strong { font-weight: 700; font-size: 0.96rem; line-height: 1.25; }
+.lesson-name small { color: var(--muted); font-size: 0.78rem; }
+.level-tag { font: 700 0.7rem/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 14px 0 6px 10px; }
+@media (max-width: 880px) { .level-tag { display: none; } }
+
+/* Aula */
+.stage { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.panel { background: var(--surface); border-radius: 18px; padding: 22px; box-shadow: 0 1px 0 var(--line), 0 10px 30px rgba(20, 26, 42, 0.06); min-width: 0; }
+.eyebrow { font: 700 0.75rem/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--shell); }
+.lesson-title { font: 800 clamp(1.7rem, 4vw, 2.4rem)/1.05 var(--font-display); letter-spacing: -0.02em; margin: 8px 0 10px; text-wrap: balance; }
+.lesson-text { max-width: 65ch; }
+.lesson-text p { margin: 0 0 10px; }
+.tip {
+  display: flex; gap: 10px; margin-top: 12px; padding: 12px 14px; border-radius: 12px;
+  background: var(--surface-2); max-width: 65ch; font-size: 0.95rem;
+}
+.tip b { color: var(--shell); white-space: nowrap; }
+
+.fig { width: 26px; height: 42px; display: block; }
+.fig-cell { width: 34px; display: grid; place-items: center; color: var(--ink); }
+.fig-card { border: 2px solid transparent; cursor: pointer; text-align: left; align-items: center; color: var(--ink); font: inherit; }
+.fig-card:hover, .fig-card.tocando { border-color: var(--shell); }
+.fig-card .fig { width: 46px; height: 74px; flex: none; }
+.fig-card > span:not(.check) { flex: 1; }
+.fig-card strong { color: var(--ink); font-size: 1rem; }
+.fig-card em { display: block; font-style: normal; font-weight: 700; color: var(--shell); margin-top: 4px; }
+
+/* Transporte */
+.transport { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; }
+.play {
+  display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer;
+  background: var(--shell); color: #fff; font-weight: 700; padding: 11px 20px; border-radius: 999px;
+}
+.play:hover { background: var(--shell-2); }
+.play.on { background: var(--hit); }
+.play svg { width: 16px; height: 16px; fill: currentColor; }
+.field { display: flex; align-items: center; gap: 8px; font-size: 0.92rem; color: var(--muted); }
+.field label { font-weight: 700; color: var(--ink); }
+.bpm { font: 700 1rem/1 var(--font-mono); color: var(--ink); min-width: 3ch; text-align: right; }
+input[type="range"] { accent-color: var(--shell); width: 130px; }
+select { padding: 7px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
+.toggle { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.92rem; font-weight: 700; }
+.toggle input { width: 18px; height: 18px; accent-color: var(--shell); }
+
+/* Grade do ritmo */
+.grid-scroll { overflow-x: auto; margin-top: 16px; padding-bottom: 4px; }
+.grid { display: grid; gap: 6px 4px; align-items: center; justify-content: start; min-width: max-content; }
+.grid .beat-start { justify-self: end; }
+.grid .label { display: flex; align-items: center; gap: 8px; padding-right: 10px; font-size: 0.9rem; font-weight: 700; white-space: nowrap; }
+.key {
+  display: inline-grid; place-items: center; min-width: 26px; height: 24px; padding: 0 6px;
+  font: 700 0.72rem/1 var(--font-mono); border-radius: 6px;
+  background: var(--surface-2); border: 1px solid var(--line); border-bottom-width: 3px; color: var(--ink);
+}
+.count { width: 34px; font: 700 0.8rem/1 var(--font-mono); text-align: center; color: var(--muted); padding: 4px 0; border-radius: 6px; }
+.count.beat { color: var(--ink); }
+.count.now { background: var(--hit); color: #fff; }
+.hands { width: 34px; font: 700 0.85rem/1 var(--font-mono); text-align: center; padding: 3px 0; border-radius: 6px; }
+.hands.D { color: var(--shell); }
+.hands.E { color: var(--brass-2); }
+.cell {
+  width: 34px; height: 34px; border-radius: 9px; border: 2px solid var(--line); background: var(--surface-2);
+  display: grid; place-items: center; padding: 0;
+}
+button.cell { cursor: pointer; }
+button.cell:hover { border-color: var(--shell); }
+.cell.on { background: var(--shell); border-color: var(--shell); }
+.cell.on { color: #fff; font: 700 0.8rem/1 var(--font-mono); }
+.cell.wide { font-size: 0.62rem; }
+.grid.training .cell.mine.on { background: var(--surface); border-color: var(--hit); border-style: dashed; }
+.grid.training .cell.mine.on { color: var(--hit); }
+.cell.now { box-shadow: 0 0 0 3px color-mix(in srgb, var(--hit) 35%, transparent); }
+.cell.now.on { transform: scale(1.08); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-size: 0.85rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dot { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+.dot.pc { background: var(--shell); }
+.dot.you { border: 2px dashed var(--hit); }
+
+/* Placar do treino */
+.score > .transport { flex-basis: 100%; }
+.score { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.judge { font: 800 1.35rem/1 var(--font-display); min-width: 10ch; min-height: 1.4rem; }
+.judge.perfect { color: var(--ok); }
+.judge.good { color: var(--warn); }
+.judge.miss { color: var(--hit); }
+.stat { font-size: 0.85rem; color: var(--muted); }
+.stat b { display: block; font: 700 1.15rem/1.1 var(--font-mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+.countin { font: 800 1.35rem/1 var(--font-display); color: var(--hit); }
+
+/* Bateria */
+.kit-panel { padding: 16px 16px 10px; }
+.kit-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; padding: 4px 6px 0; }
+.kit-head h3 { font: 800 1.15rem/1 var(--font-display); margin: 0; }
+.kit-head p { margin: 0; color: var(--muted); font-size: 0.88rem; }
+.kit { width: 100%; max-width: 100%; height: auto; display: block; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.pad { cursor: pointer; transform-box: fill-box; transform-origin: center; transition: transform .09s ease-out; }
+.pad:focus { outline: none; }
+.pad:focus-visible .face { stroke: var(--brass); stroke-width: 4; }
+.pad.hit { transform: scale(0.965); }
+.pad.cym.hit { transform: rotate(-3deg) scale(0.98); }
+.pad .glow { opacity: 0; transition: opacity .25s; }
+.pad.hit .glow { opacity: 1; transition: none; }
+.pad.hit[data-forca="fraco"] { transform: scale(0.99); }
+.pad.hit[data-forca="fraco"] .glow { opacity: 0.35; }
+.pad.hit[data-forca="forte"] { transform: scale(0.93); }
+.pad.cym.hit[data-forca="forte"] { transform: rotate(-7deg) scale(0.97); }
+.mic { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; font-size: 0.9rem; color: var(--muted); }
+.mic span { flex: 1 1 260px; }
+#mic-btn[aria-pressed="true"] { background: var(--shell); color: #fff; }
+.forca { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+.forca > div { flex: 1 1 150px; display: flex; flex-direction: column; gap: 4px; padding: 8px 12px; border: 2px solid var(--line); border-radius: 12px; font-size: 0.85rem; color: var(--muted); }
+.forca b { color: var(--shell); font-size: 1rem; }
+.forca > .on { border-color: var(--shell); background: var(--shell); color: #fff; }
+.forca > .on b { color: #fff; }
+.pad.auto .glow { opacity: 0.55; transition: none; }
+.shell { fill: var(--shell); }
+.shell-dark { fill: var(--shell-2); }
+.head { fill: var(--head); stroke: var(--head-line); stroke-width: 2; }
+.rim { fill: none; stroke: var(--metal); stroke-width: 3; }
+.stand { stroke: var(--metal); stroke-width: 4; stroke-linecap: round; fill: none; }
+.groove { fill: none; stroke: var(--brass-2); stroke-opacity: .45; stroke-width: 1.5; }
+.bell { fill: var(--brass-2); }
+.glow { fill: none; stroke: var(--hit); stroke-width: 5; }
+.badge rect { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+.badge text { font: 700 15px var(--font-mono); fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+.bd-text { font-family: var(--font-display); font-weight: 800; fill: var(--shell); text-anchor: middle; }
+
+/* Como funciona */
+.howto { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 640px) { .howto { grid-template-columns: minmax(0, 1fr); } }
+.howto li { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border-radius: 12px; background: var(--surface-2); font-size: 0.93rem; min-width: 0; }
+.howto b { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--brass); color: #fff; font: 700 0.85rem/1 var(--font-mono); }
+.now-box { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border-radius: 14px; background: var(--surface-2); margin-top: 14px; flex-wrap: wrap; }
+.now-box > span { font-weight: 700; color: var(--muted); font-size: 0.9rem; }
+.now-keys { display: flex; gap: 8px; flex-wrap: wrap; }
+.now-keys .key { min-width: 44px; height: 38px; font-size: 1rem; }
+.now-keys .key small { font: 400 0.7rem var(--font-body); color: var(--muted); margin-left: 6px; }
+.speed { font-size: 0.85rem; color: var(--muted); }
+.read-hint { margin: 14px 0 0; font-size: 0.9rem; color: var(--muted); }
+
+/* Passo a passo */
+.steps { margin: 16px 0 0; padding: 0; list-style: none; counter-reset: passo; display: flex; flex-direction: column; gap: 8px; max-width: 65ch; }
+.steps li { counter-increment: passo; display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); }
+.steps li::before { content: counter(passo); flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--shell); color: #fff; font: 700 0.8rem/1 var(--font-mono); }
+
+/* Conheça a bateria */
+.pieces { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-top: 16px; }
+.piece { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border-radius: 12px; background: var(--surface-2); min-width: 0; }
+.piece .check { width: 22px; height: 22px; flex: none; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; margin-top: 2px; }
+.piece.done .check { background: var(--ok); border-color: var(--ok); }
+.piece.done .check::after { content: ""; width: 9px; height: 5px; border: 2px solid #fff; border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); }
+.piece strong { display: block; }
+.piece span { color: var(--muted); font-size: 0.88rem; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.ghost { border: 1px solid var(--line); background: var(--surface); padding: 8px 14px; border-radius: 999px; cursor: pointer; font-weight: 700; font-size: 0.9rem; }
+.ghost:hover { border-color: var(--shell); color: var(--shell); }
+.next { margin-left: auto; }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 20px); transform: translate(-50%, 20px);
+  background: var(--ok); color: #fff; font-weight: 700; padding: 12px 20px; border-radius: 999px;
+  opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 20;
+  max-width: calc(100% - 32px); text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pad, .pad.hit, .pad.cym.hit, .pad.hit[data-forca], .pad.cym.hit[data-forca] { transition: none; transform: none; }
+  .toast { transition: none; }
+}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>Bateria do Zero</h1>
+        <p>O básico da bateria, do primeiro toque ao primeiro ritmo</p>
+      </div>
+    </div>
+    <div class="side-pick" role="group" aria-label="Você é destro ou canhoto?">
+      <span>Eu sou</span>
+      <button type="button" data-hand="destro">Destro</button>
+      <button type="button" data-hand="canhoto">Canhoto</button>
+    </div>
+    <div class="progress" aria-live="polite">
+      <div class="progress-bar" aria-hidden="true"><span id="progress-fill" style="width:0%"></span></div>
+      <span><b id="progress-num">0</b> de <b id="progress-total">0</b> aulas</span>
+    </div>
+  </header>
+
+  <div class="main">
+    <nav class="trail" aria-label="Aulas">
+      <h2>Sua trilha</h2>
+      <ol class="lessons" id="lessons"></ol>
+    </nav>
+
+    <main class="stage">
+      <section class="panel" id="lesson" aria-live="polite"></section>
+
+      <section class="panel kit-panel" aria-label="Bateria">
+        <div class="kit-head">
+          <h3>A bateria</h3>
+          <p id="kit-hint"></p>
+        </div>
+        <div class="forca" id="forca" aria-label="Força da batida">
+          <div data-forca="fraco"><b>Fraco</b><span>segure <span class="key">Z</span> ou clique na beirada</span></div>
+          <div data-forca="normal"><b>Normal</b><span>só a tecla</span></div>
+          <div data-forca="forte"><b>Forte</b><span>segure <span class="key">Shift</span> ou clique no meio</span></div>
+        </div>
+        <div class="mic"><button class="ghost" type="button" id="mic-btn" aria-pressed="false"></button><button class="ghost" type="button" id="mic-re" hidden>Treinar de novo</button><span id="mic-txt" aria-live="polite"></span></div>
+        <svg class="kit" id="kit" viewBox="0 0 820 440" role="group" aria-label="Bateria tocável"></svg>
+      </section>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="sons.js"></script>
+<script>
+// ============================================================
+//  Peças da bateria
+// ============================================================
+const INST = {
+  cr: { nome: 'Prato de ataque', key: 'R', desc: 'O prato grande que marca começos e finais de frase.' },
+  hh: { nome: 'Chimbal', key: 'J', desc: 'Dois pratos juntos, fechados pelo pedal. Marca o tempo com a {maoChimbal}.' },
+  ho: { nome: 'Chimbal aberto', key: 'U', desc: 'O chimbal com o pedal solto: o som fica longo e chiado.' },
+  rd: { nome: 'Condução', key: 'L', desc: 'Prato grande e grave usado no lugar do chimbal nas partes mais fortes.' },
+  t1: { nome: 'Tom 1', key: 'G', desc: 'O tambor menor em cima do bumbo. Agudo, usado nas viradas.' },
+  t2: { nome: 'Tom 2', key: 'H', desc: 'O outro tom de cima, um pouco mais grave.' },
+  sn: { nome: 'Caixa', key: 'F', desc: 'O tambor com esteira: o "tá" do ritmo, tocado pela {maoCaixa}.' },
+  ft: { nome: 'Surdo', key: 'K', desc: 'O tambor grande de chão, o mais grave depois do bumbo.' },
+  bd: { nome: 'Bumbo', key: 'Espaço', desc: 'O tambor grande tocado com o pé: o "tum" do ritmo.' },
+};
+// Teclas: destro toca o chimbal com a direita (J) e a caixa com a esquerda (F); canhoto é o espelho.
+const KEYS = {
+  destro: { cr: 'R', hh: 'J', ho: 'U', rd: 'L', t1: 'G', t2: 'H', sn: 'F', ft: 'K', bd: 'Espaço' },
+  canhoto: { cr: 'U', hh: 'F', ho: 'R', rd: 'S', t1: 'H', t2: 'G', sn: 'J', ft: 'D', bd: 'Espaço' },
+};
+let KEYMAP = {};
+let hand = 'destro';
+function applyHand(h) {
+  hand = h === 'canhoto' ? 'canhoto' : 'destro';
+  KEYMAP = { b: 'bd', ' ': 'bd' };
+  for (const [i, k] of Object.entries(KEYS[hand])) {
+    INST[i].key = k;
+    if (k.length === 1) KEYMAP[k.toLowerCase()] = i;
+  }
+}
+/** Troca as marcas do texto pelo jeito de quem está tocando (destro ou canhoto). */
+function txt(str) {
+  const d = hand === 'destro';
+  const W = {
+    maoChimbal: d ? 'mão direita' : 'mão esquerda',
+    maoCaixa: d ? 'mão esquerda' : 'mão direita',
+    MaoChimbal: d ? 'Mão direita' : 'Mão esquerda',
+    MaoCaixa: d ? 'Mão esquerda' : 'Mão direita',
+    peBumbo: d ? 'pé direito' : 'pé esquerdo',
+    PeBumbo: d ? 'Pé direito' : 'Pé esquerdo',
+    peChimbal: d ? 'pé esquerdo' : 'pé direito',
+    tocaD: d ? 'o surdo' : 'a caixa',
+    tocaE: d ? 'a caixa' : 'o surdo',
+    noD: d ? 'no surdo' : 'na caixa',
+    noE: d ? 'na caixa' : 'no surdo',
+    kD: INST[d ? 'ft' : 'sn'].key,
+    kE: INST[d ? 'sn' : 'ft'].key,
+  };
+  return str.replace(/\{k:(\w+)\}/g, (_, i) => INST[i].key).replace(/\{(\w+)\}/g, (m, w) => W[w] ?? m);
+}
+const ROW_ORDER = ['cr', 'rd', 'ho', 'hh', 't1', 't2', 'sn', 'ft', 'bd'];
+const CELL_KEY = (i) => (i === 'bd' ? 'Esp' : INST[i].key);
+const speedName = (v) => (v < 55 ? 'bem devagar' : v < 75 ? 'devagar' : v < 95 ? 'médio' : 'rápido');
+
+// ============================================================
+//  Aulas
+// ============================================================
+const LESSONS = [
+  {
+    id: 'conheca', nivel: 'Primeiros passos', titulo: 'Conheça a bateria', resumo: 'O nome de cada peça', tipo: 'kit',
+    texto: [
+      'A bateria é um conjunto de tambores e pratos. Você toca com duas baquetas e com os pés: o {peBumbo} aperta o pedal do bumbo e o outro segura o pedal do chimbal.',
+      'Não precisa decorar tudo agora. Toque cada peça abaixo, clicando ou usando o teclado, e escute o som de cada uma.',
+    ],
+    dica: 'As peças que você mais vai usar no começo são só três: chimbal, caixa e bumbo.',
+  },
+  {
+    id: 'postura', nivel: 'Primeiros passos', titulo: 'Sentar e segurar as baquetas', resumo: 'Antes de tocar', tipo: 'texto',
+    texto: [
+      'Tocar sentado do jeito certo evita dor e deixa tudo mais fácil. Se tiver baquetas, pegue agora. Se não tiver, dois lápis servem para treinar.',
+    ],
+    passos: [
+      'Sente no banco com as coxas quase retas, paralelas ao chão.',
+      '{PeBumbo} no pedal do bumbo, {peChimbal} no pedal do chimbal.',
+      'Segure a baqueta a um terço da ponta de trás, com o polegar e o indicador, como uma pinça.',
+      'Os outros dedos só abraçam a baqueta, sem apertar.',
+      'Bata e deixe a baqueta quicar de volta. Quem faz o som é o rebote, não a força.',
+    ],
+    dica: 'Ombros soltos. Se a mão cansar rápido, você está apertando demais.',
+  },
+  {
+    id: 'pulso', nivel: 'Primeiros passos', titulo: 'Contar o tempo', resumo: '1, 2, 3, 4', bpm: 60, steps: 8,
+    tracks: { hh: 'x.x.x.x.' },
+    texto: [
+      'Toda música tem um pulso, como um coração. Na maioria das músicas, ele é contado em grupos de quatro: "1, 2, 3, 4".',
+      'Conte em voz alta e toque o chimbal (tecla {k:hh}) junto com cada número.',
+    ],
+    dica: 'Aperte "Ouvir" primeiro e só conte junto. Depois aperte "Treinar" e toque.',
+  },
+  {
+    id: 'bumbo', nivel: 'Uma peça de cada vez', titulo: 'O bumbo', resumo: 'No 1 e no 3', bpm: 60, steps: 8,
+    tracks: { bd: 'x...x...' },
+    texto: [
+      'O bumbo é tocado com o {peBumbo}. No ritmo mais comum ele cai no 1 e no 3.',
+      'Conte "1, 2, 3, 4" e toque o bumbo (Espaço) só no 1 e no 3.',
+    ],
+    dica: 'Na bateria de verdade, apoie o pé inteiro no pedal e use o peso da perna, sem pisar com força.',
+  },
+  {
+    id: 'caixa', nivel: 'Uma peça de cada vez', titulo: 'A caixa', resumo: 'No 2 e no 4', bpm: 60, steps: 8,
+    tracks: { sn: '..x...x.' },
+    texto: [
+      'A caixa é tocada com a {maoCaixa}. Ela cai no 2 e no 4, os tempos em que a gente bate palma numa música.',
+      'Conte "1, 2, 3, 4" e toque a caixa ({k:sn}) só no 2 e no 4.',
+    ],
+    dica: 'Bata palma no 2 e no 4 de uma música que você gosta. É exatamente onde vai a caixa.',
+  },
+  {
+    id: 'bumbo-caixa', nivel: 'Uma peça de cada vez', titulo: 'Bumbo e caixa juntos', resumo: 'Tum, tá, tum, tá', bpm: 60, steps: 8,
+    tracks: { sn: '..x...x.', bd: 'x...x...' },
+    texto: [
+      'Agora junte os dois: bumbo no 1, caixa no 2, bumbo no 3, caixa no 4. Fica "tum, tá, tum, tá".',
+    ],
+    dica: 'Se embolar, escolha em "Você toca" uma peça só e deixe o site tocar a outra.',
+  },
+  {
+    id: 'ritmo', nivel: 'Seu primeiro ritmo', titulo: 'Seu primeiro ritmo', resumo: 'As três peças juntas', bpm: 60, steps: 8,
+    tracks: { hh: 'x.x.x.x.', sn: '..x...x.', bd: 'x...x...' },
+    texto: [
+      'Junte as três peças. O chimbal toca em todos os números, o bumbo no 1 e no 3, e a caixa no 2 e no 4.',
+      'No 1 e no 3, a {maoChimbal} e o pé batem juntos. No 2 e no 4, as duas mãos batem juntas.',
+    ],
+    dica: '{MaoChimbal} no {k:hh}, {maoCaixa} no {k:sn} e polegar no Espaço. Vá bem devagar: acertar vale mais que ser rápido.',
+  },
+  {
+    id: 'rock', nivel: 'Seu primeiro ritmo', titulo: 'O ritmo do rock', resumo: 'Chimbal mais rápido', bpm: 60, steps: 8,
+    tracks: { hh: 'xxxxxxxx', sn: '..x...x.', bd: 'x...x...' },
+    texto: [
+      'É o mesmo ritmo, mas o chimbal toca duas vezes em cada número. Conte "1 e 2 e 3 e 4 e" e toque o chimbal em todas as sílabas.',
+      'Bumbo e caixa não mudam de lugar. Com esse ritmo você já acompanha muitas músicas de rock e pop.',
+    ],
+    dica: 'Se ficar difícil, volte para a aula anterior. Quando conseguir aqui, aumente a velocidade aos poucos.',
+  },
+  {
+    id: 'soltar-corpo', nivel: 'Aquecimento', titulo: 'Solte o corpo', resumo: 'Pulso, ombro e cotovelo', tipo: 'texto',
+    texto: ['Antes de tocar, acorde os pulsos e os braços. Pegue uma baqueta!'],
+    passos: [
+      'Segure a baqueta e gire ela com o pulso, de 30 segundos a 1 minuto.',
+      'Troque de mão e gire a baqueta de novo, de 30 segundos a 1 minuto.',
+      'Ponha a mão no ombro e segure o cotovelo desse braço com a outra mão.',
+      'Troque de braço e faça mais uma vez. É uma vez com cada mão.',
+    ],
+    dica: 'Vá com calma, sem forçar. Se alguma coisa doer, pare.',
+  },
+  {
+    id: 'toque-simples', nivel: 'Aquecimento', titulo: 'Direita, esquerda', resumo: 'Aquecimento das mãos', bpm: 60, steps: 8, maos: 'DEDEDEDE',
+    tracks: { ft: 'x.x.x.x.', sn: '.x.x.x.x' },
+    texto: [
+      'Um exercício para as mãos: alterne direita e esquerda (D é a mão direita, E é a esquerda).',
+      'Para ouvir bem cada mão, aqui a direita toca {tocaD} (tecla {kD}) e a esquerda toca {tocaE} (tecla {kE}). Com baquetas de verdade, use uma almofada ou um livro.',
+    ],
+    dica: 'As duas mãos devem bater com a mesma força. Faça esse aquecimento antes de tocar.',
+  },
+  {
+    id: 'comeca-esquerda', nivel: 'Aquecimento', titulo: 'Esquerda, direita', resumo: 'Agora a esquerda começa', bpm: 60, steps: 8, maos: 'EDEDEDED',
+    tracks: { sn: 'x.x.x.x.', ft: '.x.x.x.x' },
+    texto: ['É igual ao de antes, só que quem começa é a mão esquerda: E D E D.', 'Mão esquerda {noE} ({kE}) e direita {noD} ({kD}).'],
+    dica: 'Parece estranho no começo. É normal!',
+  },
+  {
+    id: 'quatro-cada', nivel: 'Aquecimento', titulo: 'Quatro de cada', resumo: 'D D D D, E E E E', bpm: 50, steps: 8, maos: 'DDDDEEEE',
+    tracks: { ft: 'xxxx....', sn: '....xxxx' },
+    texto: ['Quatro batidas com a direita, depois quatro com a esquerda.', 'Mão direita {noD} ({kD}) e esquerda {noE} ({kE}).'],
+    dica: 'Deixe a mão que está esperando bem solta.',
+  },
+  {
+    id: 'duas-cada', nivel: 'Aquecimento', titulo: 'Duas de cada', resumo: 'D D, E E', bpm: 50, steps: 8, maos: 'DDEEDDEE',
+    tracks: { ft: 'xx..xx..', sn: '..xx..xx' },
+    texto: ['Agora troca mais rápido: duas com a direita, duas com a esquerda.', 'Mão direita {noD} ({kD}) e esquerda {noE} ({kE}).'],
+    dica: 'A segunda batida tem que sair tão forte quanto a primeira.',
+  },
+  {
+    id: 'juntas', nivel: 'Aquecimento', titulo: 'As duas juntas', resumo: 'Ao mesmo tempo', bpm: 60, steps: 8,
+    tracks: { sn: 'x.x.x.x.', ft: 'x.x.x.x.' },
+    texto: ['Conte "1, 2, 3, 4" e bata as duas mãos ao mesmo tempo em cada número: caixa ({k:sn}) e surdo ({k:ft}).'],
+    dica: 'Tente fazer as duas batidas soarem como uma só.',
+  },
+  {
+    id: 'pe-mao', nivel: 'Aquecimento', titulo: 'Pé e mão', resumo: 'Um de cada vez', bpm: 60, steps: 8,
+    tracks: { sn: '.x.x.x.x', bd: 'x.x.x.x.' },
+    texto: ['Acorde o pé também: primeiro o bumbo (Espaço), depois a caixa ({k:sn}), sempre trocando.'],
+    dica: 'Pé, mão, pé, mão. Igual a andar!',
+  },
+  {
+    id: 'paradiddle', nivel: 'Mãos', titulo: 'Paradiddle', resumo: 'D E D D, E D E E', bpm: 50, steps: 8, maos: 'DEDDEDEE',
+    tracks: { ft: 'x.xx.x..', sn: '.x..x.xx' },
+    texto: [
+      'O paradiddle é o exercício de mãos mais famoso da bateria. São duas batidas alternadas e duas com a mesma mão: D E D D, depois E D E E.',
+      'O nome imita o som: "pa-ra-di-ddle". "Pa-ra" são as alternadas e "di-ddle" são as duas com a mesma mão.',
+      'Mão direita {noD} ({kD}) e esquerda {noE} ({kE}). Repare que cada grupo começa com uma mão diferente.',
+    ],
+    dica: 'Fale "pa-ra-di-ddle" em voz alta enquanto toca e comece bem devagar. Só acelere quando sair sem pensar.',
+  },
+  {
+    id: 'figuras', nivel: 'Figuras rítmicas', titulo: 'Conheça as figuras', resumo: 'Os desenhos do ritmo', tipo: 'figuras',
+    texto: [
+      'As figuras rítmicas são os desenhos que mostram quanto tempo cada batida dura. É assim que se escreve música no papel.',
+      'Cada figura vale a metade da anterior: numa semibreve cabem 2 mínimas, 4 semínimas, 8 colcheias ou 16 semicolcheias. Aperte cada uma para ouvir: o tique-taque conta "1, 2, 3, 4" e a caixa toca a figura.',
+    ],
+    dica: 'A bolinha vazia dura mais. Ela pintada dura menos, e cada bandeirinha corta o tempo pela metade.',
+  },
+  {
+    id: 'fig-longas', nivel: 'Figuras rítmicas', titulo: 'Semibreve e mínima', resumo: 'As mais compridas', bpm: 80, steps: 8, figuras: 'M...M...',
+    texto: [
+      'A mínima dura 2 tempos: toque a caixa ({k:sn}) no 1 e no 3. No 2 e no 4, só conte.',
+      'A semibreve é ainda maior: dura os 4 tempos. Seria tocar só no 1 e contar até o 4.',
+    ],
+    dica: 'O difícil aqui é esperar! Conte em voz alta para não correr.',
+  },
+  {
+    id: 'fig-seminima', nivel: 'Figuras rítmicas', titulo: 'Semínima', resumo: '1 batida por tempo', bpm: 70, steps: 8, figuras: 'S.S.S.S.',
+    texto: ['A semínima dura 1 tempo. É uma batida na caixa ({k:sn}) em cada número: "1, 2, 3, 4".'],
+    dica: 'É o mesmo passo de quem anda: um, dois, um, dois.',
+  },
+  {
+    id: 'fig-colcheia', nivel: 'Figuras rítmicas', titulo: 'Colcheia', resumo: '2 batidas por tempo', bpm: 60, steps: 8, figuras: 'CCCCCCCC',
+    texto: ['A colcheia dura meio tempo, então cabem 2 em cada número. Conte "1 e 2 e 3 e 4 e" e toque a caixa ({k:sn}) em tudo.'],
+    dica: 'É o chimbal do ritmo do rock! Quando há colcheias seguidas, as bandeirinhas viram um traço que junta as notas.',
+  },
+  {
+    id: 'fig-semicolcheia', nivel: 'Figuras rítmicas', titulo: 'Semicolcheia', resumo: '4 batidas por tempo', bpm: 45, steps: 16, figuras: 'XXXXXXXXXXXXXXXX', maos: 'DEDEDEDEDEDEDEDE',
+    texto: ['Na semicolcheia cabem 4 em cada número. Fale "ta-ca-ta-ca" em cada tempo.', 'Como é rápido, use as duas mãos: direita {noD} ({kD}) e esquerda {noE} ({kE}).'],
+    dica: 'Comece bem devagar. As 4 batidas têm que ter o mesmo tamanho.',
+  },
+  {
+    id: 'fig-pausa', nivel: 'Figuras rítmicas', titulo: 'Pausa', resumo: 'O silêncio também conta', bpm: 70, steps: 8, figuras: 'S.P.S.P.',
+    texto: ['A pausa é o desenho do silêncio. A pausa de semínima dura 1 tempo, sem tocar nada.', 'Toque a caixa ({k:sn}) no 1 e no 3 e fique quieto no 2 e no 4.'],
+    dica: 'Na pausa, conte na cabeça. O tempo continua andando!',
+  },
+  {
+    id: 'fig-mistura', nivel: 'Figuras rítmicas', titulo: 'Tudo misturado', resumo: 'Leia como um músico', bpm: 60, steps: 8, figuras: 'S.CCS.P.',
+    texto: ['Agora leia as figuras em cima dos quadradinhos: semínima, duas colcheias, semínima e pausa.', 'Fica "tá, tá-tá, tá, (silêncio)". Toque tudo na caixa ({k:sn}).'],
+    dica: 'Cante o ritmo antes de tocar. Se você canta, você toca.',
+  },
+];
+// Nas aulas de figuras, o desenho manda: cada figura vira uma batida na caixa (a pausa, não)
+for (const l of LESSONS) if (l.figuras && !l.maos) l.tracks = { sn: l.figuras.replace(/[MSCX]/g, 'x').replace(/P/g, '.') };
+
+/** Figuras: B semibreve, M mínima, S semínima, C colcheia, X semicolcheia, P pausa de semínima. */
+const FIG = {
+  B: { nome: 'Semibreve', vale: 'dura 4 tempos', toca: [0] },
+  M: { nome: 'Mínima', vale: 'dura 2 tempos', toca: [0, 2] },
+  S: { nome: 'Semínima', vale: 'dura 1 tempo', toca: [0, 1, 2, 3] },
+  C: { nome: 'Colcheia', vale: 'dura meio tempo', toca: [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5] },
+  X: { nome: 'Semicolcheia', vale: 'dura um quarto de tempo', toca: Array.from({ length: 16 }, (_, i) => i / 4) },
+  P: { nome: 'Pausa de semínima', vale: '1 tempo de silêncio', toca: [0, 2] },
+};
+function figSvg(f) {
+  const vazia = f === 'B' || f === 'M';
+  let d = '';
+  if (f === 'P') d = '<path d="M9 6l7 9c-5 4-4 7 1 12-6-2-8 1-4 6-8-3-8-10-1-9l-6-7c5-4 5-7 3-11z" fill="currentColor"/>';
+  else {
+    d = `<ellipse cx="10" cy="33" rx="6.2" ry="4.4" transform="rotate(-20 10 33)" ${vazia ? 'fill="none" stroke="currentColor" stroke-width="2.4"' : 'fill="currentColor"'}/>`;
+    if (f !== 'B') d += '<path d="M15.8 31V5" stroke="currentColor" stroke-width="2" fill="none"/>';
+    if (f === 'C' || f === 'X') d += '<path d="M15.8 5c1 6 8 7 5 15 0-5-3-6-5-7z" fill="currentColor"/>';
+    if (f === 'X') d += '<path d="M15.8 12c1 6 8 7 5 15 0-5-3-6-5-7z" fill="currentColor"/>';
+  }
+  return `<svg class="fig" viewBox="0 0 26 42" role="img" aria-label="${FIG[f].nome}">${d}</svg>`;
+}
+let figTocando = 0;
+const figOuvidas = new Set();
+/** Toca um compasso: tique-taque nos 4 tempos e a figura na caixa. */
+function ouvirFigura(f) {
+  audio();
+  if (ctx.currentTime < figTocando) return; // espera a anterior acabar
+  const t = ctx.currentTime + 0.08, tempo = 60 / 80;
+  figTocando = t + tempo * 4;
+  for (let i = 0; i < 4; i++) click(t + i * tempo, i === 0, 0.45);
+  for (const b of FIG[f].toca) play('sn', t + b * tempo);
+  const card = document.querySelector(`[data-fig="${f}"]`);
+  card.classList.add('tocando', 'done');
+  setTimeout(() => card.classList.remove('tocando'), tempo * 4000);
+  figOuvidas.add(f);
+  if (figOuvidas.size === Object.keys(FIG).length) complete(false);
+}
+
+// ============================================================
+//  Armazenamento (só neste navegador)
+// ============================================================
+function load(key, fallback) {
+  try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
+}
+function save(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* sem armazenamento: segue sem salvar */ }
+}
+let done = new Set(load('bdz-feitas', []));
+
+// ============================================================
+//  Som: gravações de bateria de verdade (sons.js).
+//  Se elas não carregarem, usa o som sintetizado de reserva.
+// ============================================================
+let ctx = null, master = null, noiseBuf = null, openHat = null;
+function audio() {
+  if (!ctx) {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -10; comp.ratio.value = 4;
+    master = ctx.createGain(); master.gain.value = 0.85;
+    master.connect(comp); comp.connect(ctx.destination);
+    noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+    const d = noiseBuf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  if (ctx.state === 'suspended') ctx.resume();
+  return ctx;
+}
+function env(g, t, peak, decay) {
+  g.gain.setValueAtTime(peak, t);
+  g.gain.exponentialRampToValueAtTime(0.0008, t + decay);
+}
+function noise(dest, t, type, freq, gain, decay, q) {
+  const src = ctx.createBufferSource(); src.buffer = noiseBuf;
+  const f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq; if (q) f.Q.value = q;
+  const g = ctx.createGain(); env(g, t, gain, decay);
+  src.connect(f); f.connect(g); g.connect(dest);
+  src.start(t, Math.random() * 0.5); src.stop(t + decay + 0.05);
+  return g;
+}
+function tone(dest, t, type, f0, f1, sweep, gain, decay) {
+  const o = ctx.createOscillator(); o.type = type;
+  o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + sweep);
+  const g = ctx.createGain(); env(g, t, gain, decay);
+  o.connect(g); g.connect(dest); o.start(t); o.stop(t + decay + 0.05);
+}
+const SOUND = {
+  bd: (d, t) => { tone(d, t, 'sine', 155, 44, 0.12, 1.1, 0.45); tone(d, t, 'triangle', 900, 120, 0.02, 0.35, 0.03); },
+  sn: (d, t) => { noise(d, t, 'highpass', 1300, 0.7, 0.2); noise(d, t, 'bandpass', 3200, 0.35, 0.12, 0.8); tone(d, t, 'triangle', 230, 170, 0.05, 0.55, 0.1); },
+  hh: (d, t) => {
+    if (openHat) { openHat.gain.cancelScheduledValues(t); openHat.gain.setTargetAtTime(0.0001, t, 0.012); openHat = null; }
+    noise(d, t, 'highpass', 7800, 0.38, 0.05);
+  },
+  ho: (d, t) => { openHat = noise(d, t, 'highpass', 7000, 0.34, 0.5); },
+  t1: (d, t) => { tone(d, t, 'sine', 280, 200, 0.2, 0.85, 0.42); noise(d, t, 'lowpass', 2000, 0.12, 0.06); },
+  t2: (d, t) => { tone(d, t, 'sine', 215, 150, 0.22, 0.9, 0.48); noise(d, t, 'lowpass', 1800, 0.12, 0.06); },
+  ft: (d, t) => { tone(d, t, 'sine', 140, 90, 0.25, 1, 0.65); noise(d, t, 'lowpass', 1200, 0.14, 0.08); },
+  cr: (d, t) => { noise(d, t, 'highpass', 4200, 0.4, 1.7); noise(d, t, 'bandpass', 6500, 0.18, 1.1, 0.6); },
+  rd: (d, t) => { noise(d, t, 'highpass', 9000, 0.14, 0.9); tone(d, t, 'sine', 3300, 3150, 0.6, 0.09, 0.8); tone(d, t, 'square', 5200, 5100, 0.3, 0.018, 0.35); },
+};
+// Força da batida: cada uma tem gravações próprias (bater fraco muda o timbre, não só o volume)
+const FORCA = { fraco: 0.3, normal: 0.8, forte: 1.25 };
+// As gravações da mesma força se revezam para não soar como robô
+const samples = {}, lastTake = {};
+async function loadSamples() {
+  const src = window.SONS_BATERIA;
+  if (!src) return;
+  const dec = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(2, 1, 44100);
+  await Promise.all(Object.keys(src).map(async (inst) => {
+    try {
+      const peca = {};
+      for (const forca of Object.keys(FORCA)) {
+        peca[forca] = await Promise.all(src[inst][forca].map((uri) => {
+          const bin = atob(uri.slice(uri.indexOf(',') + 1));
+          const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+          return new Promise((ok, no) => dec.decodeAudioData(bytes.buffer, ok, no));
+        }));
+      }
+      samples[inst] = peca;
+    } catch { /* essa peça fica com o som de reserva */ }
+  }));
+}
+const samplesReady = loadSamples();
+function play(inst, t, vol = 1, forca = 'normal', ganho = FORCA[forca]) {
+  const g = ctx.createGain(); g.gain.value = vol * ganho; g.connect(master);
+  const takes = samples[inst]?.[forca];
+  if (!takes) { SOUND[inst](g, t); return; }
+  // Fechar o chimbal (ou bater de novo) corta o som do chimbal aberto
+  if ((inst === 'hh' || inst === 'ho') && openHat) {
+    openHat.gain.cancelScheduledValues(t); openHat.gain.setTargetAtTime(0.0001, t, 0.02); openHat = null;
+  }
+  const vez = inst + forca;
+  const n = lastTake[vez] = ((lastTake[vez] ?? -1) + 1) % takes.length;
+  const src = ctx.createBufferSource(); src.buffer = takes[n];
+  const body = ctx.createGain(); body.gain.value = 0.92 + Math.random() * 0.08;
+  src.connect(body); body.connect(g);
+  src.start(t);
+  if (inst === 'ho') openHat = body;
+}
+function click(t, accent, vol = 1) {
+  const g = ctx.createGain(); g.gain.value = vol; g.connect(master);
+  tone(g, t, 'square', accent ? 2100 : 1400, accent ? 2090 : 1390, 0.01, 0.22, 0.05);
+}
+
+// ============================================================
+//  Bateria desenhada (SVG)
+// ============================================================
+const NS = 'http://www.w3.org/2000/svg';
+const kit = document.getElementById('kit');
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const pads = {};
+// Canhoto: a bateria é montada espelhada (chimbal e caixa do lado direito)
+const X = (x) => (hand === 'canhoto' ? 820 - x : x);
+function padGroup(inst) {
+  const g = el('g', { class: 'pad', 'data-inst': inst, role: 'button', tabindex: '0', 'aria-label': `${INST[inst].nome} (tecla ${INST[inst].key})` });
+  pads[inst] = g;
+  return g;
+}
+function badge(parent, x, y, text) {
+  const b = el('g', { class: 'badge', 'aria-hidden': 'true' }, parent);
+  const w = text.length > 1 ? 58 : 26;
+  el('rect', { x: x - w / 2, y: y - 13, width: w, height: 26, rx: 6 }, b);
+  el('text', { x, y: y + 1 }, b).textContent = text;
+}
+function cymbal(inst, x, cy, rx, ry, standTo, kx, ky) {
+  const cx = X(x);
+  el('line', { class: 'stand', x1: cx, y1: cy, x2: cx, y2: standTo }, kit);
+  const g = padGroup(inst); g.classList.add('cym');
+  el('ellipse', { class: 'face', cx, cy, rx, ry, fill: 'url(#brass)' }, g);
+  el('ellipse', { class: 'groove', cx, cy, rx: rx * 0.72, ry: ry * 0.72 }, g);
+  el('ellipse', { class: 'groove', cx, cy, rx: rx * 0.45, ry: ry * 0.45 }, g);
+  el('ellipse', { class: 'bell', cx, cy, rx: rx * 0.16, ry: ry * 0.22 }, g);
+  el('ellipse', { class: 'glow', cx, cy, rx: rx + 5, ry: ry + 5 }, g);
+  kit.appendChild(g);
+  badge(g, X(kx), ky, INST[inst].key);
+}
+function drum(inst, x, cy, rx, ry, depth, kx, ky) {
+  const cx = X(x);
+  const g = padGroup(inst);
+  el('ellipse', { class: 'shell-dark', cx, cy: cy + depth, rx, ry }, g);
+  el('rect', { class: 'shell', x: cx - rx, y: cy, width: rx * 2, height: depth }, g);
+  el('ellipse', { class: 'head face', cx, cy, rx, ry }, g);
+  el('ellipse', { class: 'rim', cx, cy, rx, ry }, g);
+  el('ellipse', { class: 'glow', cx, cy, rx: rx + 6, ry: ry + 6 }, g);
+  kit.appendChild(g);
+  badge(g, X(kx), ky, INST[inst].key);
+}
+function buildKit() {
+  kit.innerHTML = '';
+  const defs = el('defs', {}, kit);
+  const grad = el('radialGradient', { id: 'brass', cx: '45%', cy: '40%', r: '70%' }, defs);
+  el('stop', { offset: '0%', style: 'stop-color:var(--brass)' }, grad);
+  el('stop', { offset: '100%', style: 'stop-color:var(--brass-2)' }, grad);
+  // Pedestais e pratos atrás, tambores na frente
+  cymbal('cr', 150, 72, 104, 24, 420, 150, 30);
+  cymbal('rd', 690, 92, 112, 27, 420, 690, 48);
+  // Bumbo (visto de frente)
+  {
+    const g = padGroup('bd');
+    el('circle', { class: 'shell', cx: 410, cy: 318, r: 108 }, g);
+    el('circle', { class: 'head face', cx: 410, cy: 318, r: 94 }, g);
+    el('circle', { class: 'glow', cx: 410, cy: 318, r: 112 }, g);
+    el('text', { class: 'bd-text', x: 410, y: 312, 'font-size': 26 }, g).textContent = 'BATERIA';
+    el('text', { class: 'bd-text', x: 410, y: 342, 'font-size': 26 }, g).textContent = 'DO ZERO';
+    kit.appendChild(g);
+    badge(g, 410, 398, 'Espaço');
+  }
+  // Chimbal: dois pratos e o pedal
+  {
+    const cx = X(110);
+    el('line', { class: 'stand', x1: cx, y1: 200, x2: cx, y2: 420 }, kit);
+    el('line', { class: 'stand', x1: cx - 30, y1: 420, x2: cx + 30, y2: 420 }, kit);
+    const g = padGroup('hh'); g.classList.add('cym');
+    el('ellipse', { class: 'face', cx, cy: 208, rx: 76, ry: 17, fill: 'url(#brass)' }, g);
+    el('ellipse', { class: 'face', cx, cy: 198, rx: 76, ry: 17, fill: 'url(#brass)' }, g);
+    el('ellipse', { class: 'groove', cx, cy: 198, rx: 50, ry: 11 }, g);
+    el('ellipse', { class: 'bell', cx, cy: 198, rx: 13, ry: 5 }, g);
+    el('ellipse', { class: 'glow', cx, cy: 203, rx: 82, ry: 26 }, g);
+    kit.appendChild(g);
+    badge(g, cx, 160, INST.hh.key);
+  }
+  // Chimbal aberto (pratos separados) logo abaixo
+  {
+    const cx = X(110);
+    const g = padGroup('ho'); g.classList.add('cym');
+    el('ellipse', { class: 'face', cx, cy: 262, rx: 52, ry: 11, fill: 'url(#brass)' }, g);
+    el('ellipse', { class: 'face', cx, cy: 246, rx: 52, ry: 11, fill: 'url(#brass)' }, g);
+    el('ellipse', { class: 'bell', cx, cy: 246, rx: 9, ry: 3.5 }, g);
+    el('ellipse', { class: 'glow', cx, cy: 254, rx: 58, ry: 22 }, g);
+    kit.appendChild(g);
+    badge(g, X(34), 254, INST.ho.key);
+  }
+  drum('t1', 322, 140, 60, 21, 56, 322, 102);
+  drum('t2', 478, 140, 66, 23, 60, 478, 100);
+  drum('sn', 218, 300, 82, 26, 42, 218, 262);
+  drum('ft', 622, 282, 94, 30, 104, 622, 236);
+}
+
+function flash(inst, auto) {
+  const p = pads[inst];
+  if (!p) return;
+  const cls = auto ? 'auto' : 'hit';
+  p.classList.remove(cls);
+  void p.getBBox();
+  p.classList.add(cls);
+  clearTimeout(p._t);
+  p._t = setTimeout(() => p.classList.remove(cls), auto ? 90 : 120);
+}
+
+// ============================================================
+//  Estado da aula e do player
+// ============================================================
+let lesson = LESSONS[0];
+let bpm = 70;
+let playing = false, training = false, metronome = false, guide = false;
+let voices = new Set();
+let step = 0, nextTime = 0, countIn = 0, timer = null;
+let visual = [];
+let expected = [];
+let stats = { hits: 0, perfect: 0, miss: 0, extra: 0 };
+let tapped = new Set();
+
+const $lesson = document.getElementById('lesson');
+const $lessons = document.getElementById('lessons');
+
+const stepsPerBeat = () => (lesson.steps === 16 ? 4 : 2);
+const stepDur = () => 60 / bpm / stepsPerBeat();
+const has = (inst, s) => lesson.tracks?.[inst]?.[s] === 'x';
+const instsOf = (l) => ROW_ORDER.filter((i) => l.tracks && l.tracks[i] && (l.tipo === 'estudio' || l.tracks[i].includes('x')));
+
+function countLabels(steps) {
+  const sub = steps === 16 ? ['', 'e', '&', 'a'] : ['', 'e'];
+  return Array.from({ length: steps }, (_, i) => {
+    const per = sub.length;
+    return i % per === 0 ? String(i / per + 1) : sub[i % per];
+  });
+}
+
+// ---------- Lista de aulas ----------
+function renderLessons() {
+  $lessons.innerHTML = '';
+  let lastLevel = '';
+  LESSONS.forEach((l, i) => {
+    if (l.nivel !== lastLevel) {
+      const tag = document.createElement('li');
+      tag.className = 'level-tag'; tag.textContent = l.nivel; tag.setAttribute('aria-hidden', 'true');
+      $lessons.appendChild(tag);
+      lastLevel = l.nivel;
+    }
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.className = 'lesson-link' + (done.has(l.id) ? ' done' : '');
+    if (l === lesson) b.setAttribute('aria-current', 'page');
+    b.innerHTML = `<span class="lesson-num">${l.tipo === 'estudio' ? '★' : i + 1}</span><span class="lesson-name"><strong></strong><small></small></span>`;
+    b.querySelector('strong').textContent = l.titulo;
+    b.querySelector('small').textContent = done.has(l.id) ? 'Concluída' : l.resumo;
+    b.addEventListener('click', () => { location.hash = 'aula-' + l.id; });
+    li.appendChild(b);
+    $lessons.appendChild(li);
+  });
+  const total = LESSONS.filter((l) => l.tipo !== 'estudio').length;
+  const n = LESSONS.filter((l) => l.tipo !== 'estudio' && done.has(l.id)).length;
+  document.getElementById('progress-num').textContent = n;
+  document.getElementById('progress-total').textContent = total;
+  document.getElementById('progress-fill').style.width = (n / total) * 100 + '%';
+}
+
+// ---------- Aula ----------
+function renderLesson() {
+  stop();
+  bpm = lesson.bpm || 70;
+  const idx = LESSONS.indexOf(lesson);
+  const next = LESSONS[idx + 1];
+  // Exercícios de mão: uma mão no surdo e a outra na caixa (destro: direita no surdo; canhoto: espelhado)
+  if (lesson.maos) {
+    const right = hand === 'destro' ? 'ft' : 'sn', left = hand === 'destro' ? 'sn' : 'ft';
+    lesson.tracks = {
+      [right]: [...lesson.maos].map((m) => (m === 'D' ? 'x' : '.')).join(''),
+      [left]: [...lesson.maos].map((m) => (m === 'E' ? 'x' : '.')).join(''),
+    };
+  }
+  const text = lesson.texto.map((p) => `<p>${txt(p)}</p>`).join('');
+  let body = '';
+
+  if (lesson.tipo === 'kit') {
+    body = `<div class="pieces">${ROW_ORDER.map((i) => `
+      <div class="piece${tapped.has(i) ? ' done' : ''}" data-piece="${i}">
+        <span class="check" aria-hidden="true"></span>
+        <div><strong>${INST[i].nome} <span class="key">${INST[i].key}</span></strong><span>${txt(INST[i].desc)}</span></div>
+      </div>`).join('')}</div>`;
+  } else if (lesson.tipo === 'figuras') {
+    body = `<div class="pieces">${Object.entries(FIG).map(([f, v]) => `
+      <button type="button" class="piece fig-card${figOuvidas.has(f) ? ' done' : ''}" data-fig="${f}">
+        ${figSvg(f)}<span><strong>${v.nome}</strong>${v.vale}<em>▶ Ouvir</em></span><span class="check" aria-hidden="true"></span>
+      </button>`).join('')}</div>`;
+  } else if (lesson.tipo === 'texto') {
+    body = `<ol class="steps">${lesson.passos.map((p) => `<li>${txt(p)}</li>`).join('')}</ol>`;
+  } else {
+    const insts = instsOf(lesson);
+    const opts = [`<option value="tudo">Tudo (todas as peças)</option>`]
+      .concat(insts.map((i) => `<option value="${i}">${INST[i].nome}</option>`)).join('');
+    body = `
+      <ol class="howto">
+        <li><b>1</b><span>Aperte <strong>Ouvir</strong> e escute o ritmo. Conte junto em voz alta.</span></li>
+        <li><b>2</b><span>Aperte <strong>Tocar junto</strong>. Depois do "4, 3, 2, 1", aperte as teclas na hora certa.</span></li>
+        <li><b>3</b><span>Acertou 8 de cada 10 batidas tocando todas as peças? A aula fica pronta sozinha.</span></li>
+      </ol>
+      <p class="read-hint">Leia o ritmo da esquerda para a direita, como um texto. Cada letra é a tecla que você aperta naquela hora; quadradinho vazio é para esperar.</p>
+      <div class="grid-scroll"><div class="grid" id="grid"></div></div>
+      <div class="now-box"><span>Aperte agora:</span><div class="now-keys" id="now-keys"></div></div>
+      <div class="transport" style="margin-top:16px">
+        <button class="play" id="play" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg><span>Ouvir</span></button>
+        <button class="play" id="train" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/></svg><span>Tocar junto</span></button>
+      </div>
+      <div class="transport" style="margin-top:14px">
+        <div class="field"><label for="bpm">Velocidade</label><input type="range" id="bpm" min="40" max="120" step="1" value="${bpm}"><span class="speed" id="bpm-val">${speedName(bpm)} (${bpm} batidas por minuto)</span></div>
+        <label class="toggle"><input type="checkbox" id="metro"${metronome ? ' checked' : ''}> Tique-taque marcando o tempo</label>
+        <div class="field"><label for="voices">Tocar só</label><select id="voices">${opts}</select></div>
+      </div>
+      <div class="score">
+        <div class="judge" id="judge" aria-live="polite"></div>
+        <div class="stat">Acertou<b id="s-acc">–</b></div>
+        <div class="stat">Na hora certa<b id="s-perf">0</b></div>
+        <div class="stat">Esqueceu<b id="s-miss">0</b></div>
+      </div>`;
+  }
+
+  const actions = `
+    <div class="actions">
+      ${lesson.tipo === 'estudio' ? '<button class="ghost" type="button" id="clear">Limpar ritmo</button>' : ''}
+      ${lesson.tipo !== 'estudio' && !done.has(lesson.id) ? '<button class="ghost" type="button" id="mark">Marcar como concluída</button>' : ''}
+      ${next ? `<button class="ghost next" type="button" id="next">Próxima: ${next.titulo} →</button>` : ''}
+    </div>`;
+
+  $lesson.innerHTML = `
+    <div class="eyebrow">${lesson.nivel}${lesson.tipo === 'estudio' ? '' : ` · Aula ${idx + 1}`}${done.has(lesson.id) ? ' · Concluída ✓' : ''}</div>
+    <h2 class="lesson-title">${lesson.titulo}</h2>
+    <div class="lesson-text">${text}</div>
+    <div class="tip"><b>Dica</b><span>${txt(lesson.dica)}</span></div>
+    ${body}
+    ${actions}`;
+
+  document.querySelectorAll('[data-fig]').forEach((b) => b.addEventListener('click', () => { ouvirFigura(b.dataset.fig); b.blur(); }));
+  if (!['kit', 'texto', 'figuras'].includes(lesson.tipo)) {
+    voices = new Set(instsOf(lesson));
+    renderGrid();
+    document.getElementById('play').addEventListener('click', () => toggle(false));
+    document.getElementById('train').addEventListener('click', () => toggle(true));
+    const range = document.getElementById('bpm');
+    range.addEventListener('input', () => { bpm = +range.value; document.getElementById('bpm-val').textContent = `${speedName(bpm)} (${bpm} batidas por minuto)`; if (lesson.tipo === 'estudio') saveStudio(); });
+    document.getElementById('metro').addEventListener('change', (e) => { metronome = e.target.checked; });
+    document.getElementById('voices').addEventListener('change', (e) => {
+      voices = e.target.value === 'tudo' ? new Set(instsOf(lesson)) : new Set([e.target.value]);
+      renderGrid();
+      if (training) { stop(); }
+    });
+  }
+  document.getElementById('next')?.addEventListener('click', () => { location.hash = 'aula-' + next.id; });
+  document.getElementById('mark')?.addEventListener('click', () => complete(true));
+  document.getElementById('clear')?.addEventListener('click', () => {
+    for (const i of ROW_ORDER) lesson.tracks[i] = '.'.repeat(lesson.steps);
+    saveStudio(); renderGrid();
+  });
+  renderLessons();
+}
+
+function renderGrid() {
+  const grid = document.getElementById('grid');
+  if (!grid) return;
+  const steps = lesson.steps;
+  const studioMode = lesson.tipo === 'estudio';
+  const insts = studioMode ? ROW_ORDER : instsOf(lesson);
+  if (studioMode) for (const i of ROW_ORDER) if (!lesson.tracks[i]) lesson.tracks[i] = '.'.repeat(steps);
+  const per = stepsPerBeat();
+  // Um respiro entre os tempos: a primeira coluna de cada tempo é um pouco mais larga
+  grid.style.gridTemplateColumns = 'auto ' + Array.from({ length: steps }, (_, s) => (s % per === 0 && s ? '44px' : '34px')).join(' ');
+  grid.classList.toggle('training', training);
+  let html = '<div></div>';
+  countLabels(steps).forEach((c, s) => {
+    html += `<div class="count${s % per === 0 ? ' beat' : ''}${s % per === 0 && s ? ' beat-start' : ''}" data-count="${s}">${c}</div>`;
+  });
+  if (lesson.figuras) {
+    html += '<div class="label">Figuras</div>';
+    [...lesson.figuras].forEach((f, s) => { html += `<div class="fig-cell${s % per === 0 && s ? ' beat-start' : ''}">${FIG[f] ? figSvg(f) : ''}</div>`; });
+  }
+  if (lesson.maos) {
+    html += '<div class="label">Mãos</div>';
+    [...lesson.maos].forEach((m, s) => { html += `<div class="hands ${m}${s % per === 0 && s ? ' beat-start' : ''}">${m}</div>`; });
+  }
+  for (const i of insts) {
+    html += `<div class="label"><span class="key">${INST[i].key}</span>${INST[i].nome}</div>`;
+    for (let s = 0; s < steps; s++) {
+      const on = has(i, s);
+      const mine = voices.has(i);
+      const cls = `cell${on ? ' on' : ''}${mine ? ' mine' : ''}${s % per === 0 && s ? ' beat-start' : ''}`;
+      html += studioMode
+        ? `<button type="button" class="${cls}" data-inst="${i}" data-step="${s}" aria-pressed="${on}" aria-label="${INST[i].nome}, passo ${s + 1}"></button>`
+        : `<div class="${cls}${on && i === 'bd' ? ' wide' : ''}" data-inst="${i}" data-step="${s}">${on ? CELL_KEY(i) : ''}</div>`;
+    }
+  }
+  grid.innerHTML = html;
+  if (studioMode) {
+    grid.querySelectorAll('button.cell').forEach((b) => b.addEventListener('click', () => {
+      const i = b.dataset.inst, s = +b.dataset.step;
+      const arr = [...lesson.tracks[i]];
+      arr[s] = arr[s] === 'x' ? '.' : 'x';
+      lesson.tracks[i] = arr.join('');
+      b.classList.toggle('on'); b.setAttribute('aria-pressed', arr[s] === 'x');
+      if (arr[s] === 'x') { audio(); play(i, ctx.currentTime); flash(i, false); }
+      saveStudio();
+    }));
+  }
+}
+function saveStudio() { save('bdz-estudio', { tracks: lesson.tracks, bpm }); }
+
+// ============================================================
+//  Tocar e treinar
+// ============================================================
+function toggle(train) {
+  if (playing && training === train) { stop(); return; }
+  stop();
+  start(train);
+}
+function start(train) {
+  audio();
+  training = train;
+  playing = true;
+  step = 0;
+  countIn = train ? 4 : 0;
+  nextTime = ctx.currentTime + 0.1;
+  visual = []; expected = [];
+  stats = { hits: 0, perfect: 0, miss: 0, extra: 0 };
+  updateStats();
+  setJudge('', '');
+  const btn = document.getElementById(train ? 'train' : 'play');
+  btn.classList.add('on');
+  btn.querySelector('span').textContent = 'Parar';
+  document.getElementById('grid')?.classList.toggle('training', train);
+  timer = setInterval(scheduler, 25);
+  scheduler();
+  requestAnimationFrame(draw);
+}
+function stop() {
+  playing = false; training = false;
+  clearInterval(timer); timer = null;
+  for (const id of ['play', 'train']) {
+    const b = document.getElementById(id);
+    if (b) { b.classList.remove('on'); b.querySelector('span').textContent = id === 'play' ? 'Ouvir' : 'Tocar junto'; }
+  }
+  const nk = document.getElementById('now-keys');
+  if (nk) nk.innerHTML = '';
+  document.querySelectorAll('.now').forEach((e) => e.classList.remove('now'));
+  document.getElementById('grid')?.classList.remove('training');
+}
+function scheduler() {
+  while (playing && nextTime < ctx.currentTime + 0.12) {
+    if (countIn > 0) {
+      click(nextTime, countIn === 4, 0.9);
+      visual.push({ t: nextTime, count: countIn });
+      nextTime += 60 / bpm;
+      countIn--;
+      continue;
+    }
+    const s = step;
+    const notes = [];
+    for (const i of Object.keys(lesson.tracks || {})) {
+      if (!has(i, s)) continue;
+      if (training && voices.has(i)) {
+        expected.push({ inst: i, t: nextTime, judged: false });
+        if (guide) play(i, nextTime, 0.25);
+      } else {
+        play(i, nextTime);
+        notes.push(i);
+      }
+    }
+    if (metronome && s % stepsPerBeat() === 0) click(nextTime, s === 0, 0.55);
+    visual.push({ t: nextTime, step: s, notes });
+    step = (s + 1) % lesson.steps;
+    nextTime += stepDur();
+  }
+}
+function draw() {
+  if (!playing) return;
+  const now = ctx.currentTime;
+  while (visual.length && visual[0].t <= now) {
+    const v = visual.shift();
+    if (v.count) { setJudge(String(v.count), 'countin'); continue; }
+    if (v.step === 0 && training && document.getElementById('judge').classList.contains('countin')) setJudge('Agora!', 'countin');
+    document.querySelectorAll('.now').forEach((e) => e.classList.remove('now'));
+    document.querySelectorAll(`[data-step="${v.step}"], [data-count="${v.step}"]`).forEach((e) => e.classList.add('now'));
+    v.notes.forEach((i) => flash(i, true));
+    showNow(v.step);
+  }
+  if (training) {
+    for (const e of expected) {
+      if (!e.judged && e.t < now - WINDOW) { e.judged = true; stats.miss++; setJudge('Faltou essa', 'miss'); updateStats(); }
+    }
+    if (expected.length > 64) expected = expected.filter((e) => !e.judged || e.t > now - 1);
+  }
+  requestAnimationFrame(draw);
+}
+
+function showNow(s) {
+  const nk = document.getElementById('now-keys');
+  if (!nk) return;
+  const keys = Object.keys(lesson.tracks || {}).filter((i) => has(i, s) && (!training || voices.has(i)));
+  nk.innerHTML = keys.map((i) => `<span class="key">${INST[i].key}<small>${INST[i].nome}</small></span>`).join('') || '<span class="speed">espere…</span>';
+}
+const WINDOW = 0.13;  // até 130 ms de diferença conta como acerto
+const PERFECT = 0.05; // até 50 ms é "no tempo"
+function judgeHit(inst) {
+  const now = ctx.currentTime;
+  let best = null, bestD = Infinity;
+  for (const e of expected) {
+    if (e.judged || e.inst !== inst) continue;
+    const d = Math.abs(e.t - now);
+    if (d < bestD) { bestD = d; best = e; }
+  }
+  if (best && bestD <= WINDOW) {
+    best.judged = true;
+    stats.hits++;
+    if (bestD <= PERFECT) { stats.perfect++; setJudge('Na hora certa!', 'perfect'); }
+    else setJudge(now < best.t ? 'Um pouco cedo' : 'Um pouco tarde', 'good');
+  } else if (voices.has(inst)) {
+    stats.extra++;
+    setJudge('Não era agora', 'miss');
+  }
+  updateStats();
+  checkPass();
+}
+function updateStats() {
+  const judged = stats.hits + stats.miss;
+  const acc = document.getElementById('s-acc');
+  if (!acc) return;
+  acc.textContent = judged ? Math.round((stats.hits / (judged + stats.extra * 0.5)) * 100) + '%' : '–';
+  document.getElementById('s-perf').textContent = stats.perfect;
+  document.getElementById('s-miss').textContent = stats.miss;
+}
+function checkPass() {
+  if (lesson.tipo === 'estudio' || done.has(lesson.id)) return;
+  let perLoop = 0;
+  for (const i of voices) perLoop += (lesson.tracks[i].match(/x/g) || []).length;
+  const judged = stats.hits + stats.miss;
+  const acc = stats.hits / (judged + stats.extra * 0.5);
+  if (judged >= Math.max(8, perLoop * 2) && acc >= 0.8 && voices.size === instsOf(lesson).length) complete(false);
+}
+function setJudge(text, cls) {
+  const j = document.getElementById('judge');
+  if (!j) return;
+  j.textContent = text;
+  j.className = 'judge' + (cls ? ' ' + cls : '');
+}
+
+function complete(manual) {
+  if (done.has(lesson.id)) return;
+  done.add(lesson.id);
+  save('bdz-feitas', [...done]);
+  toast(manual ? 'Aula marcada como concluída' : `Aula concluída: ${lesson.titulo}!`);
+  renderLessons();
+  const mark = document.getElementById('mark');
+  if (mark) mark.remove();
+  const eb = $lesson.querySelector('.eyebrow');
+  if (eb && !eb.textContent.includes('Concluída')) eb.textContent += ' · Concluída ✓';
+}
+let toastTimer;
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+// ============================================================
+//  Tocar a bateria (dedo, mouse ou teclado)
+// ============================================================
+let fracoPreso = false; // tecla Z segurada
+function soar(inst, forca, ganho) {
+  play(inst, ctx.currentTime, 1, forca, ganho);
+  pads[inst].dataset.forca = forca;
+  flash(inst, false);
+  showForca(forca);
+}
+
+// ---------- Força pelo microfone ----------
+// Nada é gravado nem enviado: só se mede o volume do "toc" na hora da tecla.
+const mic = { on: false, stream: null, an: null, buf: null, cal: load('bdz-mic', null), treino: null };
+const $micBtn = document.getElementById('mic-btn'), $micTxt = document.getElementById('mic-txt'), $micRe = document.getElementById('mic-re');
+/** Maior volume do microfone desde a tecla. Acaba logo depois do "toc", ou em 60 ms. */
+function medirToque() {
+  return new Promise((ok) => {
+    const t0 = performance.now();
+    const limite = mic.cal && !mic.treino ? mic.cal.fraco * 0.7 : Infinity;
+    let achou = 0;
+    const olhar = () => {
+      const dt = performance.now() - t0;
+      mic.an.getFloatTimeDomainData(mic.buf);
+      const n = Math.min(mic.buf.length, Math.ceil((dt + 6) / 1000 * ctx.sampleRate));
+      let pico = 0;
+      for (let i = mic.buf.length - n; i < mic.buf.length; i++) pico = Math.max(pico, Math.abs(mic.buf[i]));
+      if (!achou && pico > limite) achou = dt;
+      if ((achou && dt - achou >= 10) || dt >= (mic.treino ? 90 : 60)) ok(pico); else setTimeout(olhar, 3);
+    };
+    olhar();
+  });
+}
+/** 0 = tão fraco quanto no treino, 1 = tão forte quanto no treino. */
+function posicaoDaForca(pico) {
+  const { fraco, forte } = mic.cal;
+  return Math.min(1, Math.max(0, Math.log(Math.max(pico, 1e-6) / fraco) / Math.log(forte / fraco)));
+}
+function micTela() {
+  $micBtn.textContent = mic.on ? '🎤 Desligar microfone' : '🎤 Força pelo microfone';
+  $micBtn.setAttribute('aria-pressed', String(mic.on));
+  $micRe.hidden = !mic.on || !!mic.treino;
+  if (mic.treino) {
+    const { fase, picos } = mic.treino;
+    $micTxt.innerHTML = `<b>Treino:</b> bata numa tecla <b>${fase === 'fraco' ? 'bem FRAQUINHO 🤏' : 'bem FORTE 💥'}</b>, uma de cada vez. Faltam <b>${4 - picos[fase].length}</b>.`;
+  } else if (mic.on) $micTxt.textContent = 'Ligado! Bata nas teclas com força ou de leve. Use fone de ouvido.';
+  else $micTxt.textContent = 'O site escuta a batida do seu dedo na tecla. Use fone de ouvido, para ele não escutar a própria bateria.';
+}
+function micTreinar() { stop(); mic.treino = { fase: 'fraco', picos: { fraco: [], forte: [] }, ocupado: false }; document.activeElement?.blur(); micTela(); }
+async function treinoTecla() {
+  const tr = mic.treino;
+  if (tr.ocupado) return;
+  tr.ocupado = true;
+  const pico = await medirToque();
+  if (mic.treino !== tr) return;
+  tr.picos[tr.fase].push(pico);
+  if (tr.picos[tr.fase].length === 4) {
+    if (tr.fase === 'fraco') tr.fase = 'forte';
+    else {
+      const meio = (a) => { const o = [...a].sort((x, y) => x - y); return (o[1] + o[2]) / 2; };
+      const fraco = Math.max(meio(tr.picos.fraco), 1e-5), forte = meio(tr.picos.forte);
+      if (forte < fraco * 1.5) {
+        micTreinar();
+        $micTxt.innerHTML = 'Não deu para ouvir diferença. 🤔 Tente num lugar quieto, com o microfone perto do teclado. Comece de novo: <b>4 batidas bem FRAQUINHAS</b>.';
+        return;
+      }
+      mic.cal = { fraco, forte }; save('bdz-mic', mic.cal);
+      mic.treino = null; toast('Pronto! Agora a força do seu dedo vale');
+    }
+  }
+  tr.ocupado = false;
+  micTela();
+}
+function micDesligar() {
+  mic.stream?.getTracks().forEach((t) => t.stop());
+  mic.on = false; mic.stream = null; mic.treino = null;
+  micTela();
+}
+async function micLigar() {
+  audio();
+  $micTxt.textContent = 'O navegador vai perguntar se pode usar o microfone. Aperte "Permitir".';
+  try {
+    // Sem os filtros de chamada de vídeo: eles apagam o barulho de tecla e igualam o volume
+    mic.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+  } catch (e) {
+    $micTxt.textContent = e && e.name === 'NotFoundError' ? 'Não achei nenhum microfone neste computador.' : 'O microfone não foi liberado. Clique no cadeado ao lado do endereço para permitir e tente de novo.';
+    return;
+  }
+  const src = ctx.createMediaStreamSource(mic.stream);
+  const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 120;
+  mic.an = ctx.createAnalyser(); mic.an.fftSize = 8192; mic.buf = new Float32Array(8192);
+  src.connect(hp); hp.connect(mic.an);
+  mic.stream.getAudioTracks()[0].addEventListener('ended', micDesligar);
+  mic.on = true;
+  if (mic.cal) { document.activeElement?.blur(); micTela(); } else micTreinar();
+}
+// Dentro do claude.ai o microfone é bloqueado: lá o botão nem aparece
+if (window.top !== window) document.querySelector('.mic').hidden = true;
+$micBtn.addEventListener('click', () => (mic.on ? micDesligar() : micLigar()));
+$micRe.addEventListener('click', micTreinar);
+micTela();
+
+function hit(inst, forca = 'normal') {
+  audio();
+  if (forca === 'ouvir') {
+    // Espera um instante para escutar o "toc" do dedo; o acerto de tempo já é contado agora
+    medirToque().then((pico) => {
+      const x = posicaoDaForca(pico);
+      soar(inst, x < 1 / 3 ? 'fraco' : x < 2 / 3 ? 'normal' : 'forte', 0.22 * Math.pow(1.35 / 0.22, x));
+    });
+  } else soar(inst, forca);
+  if (lesson.tipo === 'kit' && !tapped.has(inst)) {
+    tapped.add(inst);
+    document.querySelector(`[data-piece="${inst}"]`)?.classList.add('done');
+    if (tapped.size === ROW_ORDER.length) complete(false);
+  }
+  if (playing && training) judgeHit(inst);
+}
+/** Acende a força da última batida no medidor em cima da bateria. */
+let forcaTimer;
+function showForca(forca) {
+  document.querySelectorAll('#forca [data-forca]').forEach((b) => b.classList.toggle('on', b.dataset.forca === forca));
+  clearTimeout(forcaTimer);
+  forcaTimer = setTimeout(() => document.querySelectorAll('#forca .on').forEach((b) => b.classList.remove('on')), 700);
+}
+/** No mouse e no dedo, a força vem do lugar: meio da peça = forte, beirada = fraco. */
+function forcaDoLugar(pad, e) {
+  const b = pad.querySelector('.glow').getBoundingClientRect();
+  const d = Math.hypot((e.clientX - b.left - b.width / 2) / (b.width / 2), (e.clientY - b.top - b.height / 2) / (b.height / 2));
+  if (d > 1.02) return 'normal'; // clicou na letra ou no corpo do tambor
+  return d < 0.4 ? 'forte' : d < 0.75 ? 'normal' : 'fraco';
+}
+const forcaDaTecla = (e) => (e.shiftKey ? 'forte' : fracoPreso ? 'fraco' : mic.on && mic.cal ? 'ouvir' : 'normal');
+document.addEventListener('keyup', (e) => { if (e.key.toLowerCase() === 'z') fracoPreso = false; });
+window.addEventListener('blur', () => { fracoPreso = false; });
+kit.addEventListener('pointerdown', (e) => {
+  const p = e.target.closest('.pad');
+  if (!p) return;
+  e.preventDefault();
+  hit(p.dataset.inst, forcaDoLugar(p, e));
+});
+kit.addEventListener('keydown', (e) => {
+  const p = e.target.closest?.('.pad');
+  if (p && e.key === 'Enter') { e.preventDefault(); hit(p.dataset.inst, forcaDaTecla(e)); }
+});
+document.addEventListener('keydown', (e) => {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  const tag = e.target.tagName;
+  if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+  const k = e.key.toLowerCase();
+  if (mic.treino && (k.length === 1)) { e.preventDefault(); treinoTecla(); return; }
+  // Espaço só toca o bumbo quando não tem um botão em foco (lá ele aperta o botão)
+  if (k === ' ' && tag === 'BUTTON') return;
+  if (k === 'z') { fracoPreso = true; return; }
+  const inst = KEYMAP[k];
+  if (!inst) return;
+  e.preventDefault();
+  hit(inst, forcaDaTecla(e));
+});
+
+// ============================================================
+//  Navegação (#aula-...)
+// ============================================================
+function route() {
+  const id = location.hash.replace('#aula-', '');
+  const found = LESSONS.find((l) => l.id === id);
+  lesson = found || LESSONS.find((l) => !done.has(l.id) && l.tipo !== 'estudio') || LESSONS[0];
+  renderLesson();
+}
+window.addEventListener('hashchange', () => { route(); $lesson.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+function setHand(h, rerender) {
+  applyHand(h);
+  save('bdz-mao', hand);
+  buildKit();
+  document.getElementById('kit-hint').innerHTML = txt('Toque nas peças ou use as teclas marcadas. {MaoChimbal} no <span class="key">{k:hh}</span>, {maoCaixa} no <span class="key">{k:sn}</span>, polegar no <span class="key">Espaço</span>.');
+  document.querySelectorAll('.side-pick button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.hand === hand)));
+  if (rerender) { renderLesson(); toast(hand === 'canhoto' ? 'Bateria e teclas arrumadas para canhoto' : 'Bateria e teclas arrumadas para destro'); }
+}
+document.querySelectorAll('.side-pick button').forEach((b) => b.addEventListener('click', () => { if (b.dataset.hand !== hand) setHand(b.dataset.hand, true); }));
+setHand(load('bdz-mao', 'destro'), false);
+route();
+</script>
+
+</body></html>
